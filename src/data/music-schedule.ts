@@ -22,9 +22,9 @@ export const MUSIC_SCHEDULE = {
       isClosingSet: false,
     },
     {
-      id: 'richard-neel-1100',
-      artistName: 'RICHARD NEEL',
-      artists: ['RICHARD NEEL'],
+      id: 'castan-1100',
+      artistName: 'CASTAN',
+      artists: ['CASTAN'],
       startAt: '2026-12-20T11:00:00-05:00',
       endAt: '2026-12-20T12:00:00-05:00',
       isBackToBack: false,

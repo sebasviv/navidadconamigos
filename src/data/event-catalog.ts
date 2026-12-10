@@ -47,8 +47,8 @@ export const EVENT_CATALOG = {
       queryValue: '1',
       eyebrow: 'ANDER FEST 2026',
       footerTitle: 'Anderson Fest 2026',
-      title: "ANDERSON'S BIRTHDAY FEST",
-      titleLines: ["ANDERSON'S", 'BIRTHDAY', 'Fest.'],
+      title: '30TH BIRTHDAY CELEBRATION',
+      titleLines: ['30TH BIRTHDAY', 'CELEBRATION'],
       subtitle: 'Nueva década. Mismo desorden.',
       description:
         'Una celebración de cumpleaños entre amigos, con DJs en vivo, asado colombiano y música para bailar hasta la madrugada.',

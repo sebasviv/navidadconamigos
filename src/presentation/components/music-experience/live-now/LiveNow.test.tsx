@@ -104,7 +104,7 @@ describe('LiveNow', () => {
     expect(
       within(section).getByText('En este momento no hay un DJ programado.'),
     ).toBeInTheDocument()
-    expect(within(section).getByText('RICHARD NEEL')).toBeInTheDocument()
+    expect(within(section).getByText('CASTAN')).toBeInTheDocument()
     expect(within(section).queryByText('NOW PLAYING')).not.toBeInTheDocument()
   })
 

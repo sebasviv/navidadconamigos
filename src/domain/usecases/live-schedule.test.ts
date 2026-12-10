@@ -42,7 +42,7 @@ describe('live schedule', () => {
     expect(schedule.sets.map(({ artistName }) => artistName)).toEqual([
       'IVAN',
       'DCI',
-      'RICHARD NEEL',
+      'CASTAN',
       'MC BAUTISTA B2B DAVID Z.O.V.O',
       'ALEX SAINT B2B HACKSOUL',
       'DANI BASS',
