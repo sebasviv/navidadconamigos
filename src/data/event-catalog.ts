@@ -5,8 +5,8 @@ export const EVENT_CATALOG = {
   shared: {
     footerTitle: 'Christmas Rooftop Experience 2026',
     schedule: {
-      startsAt: '2026-12-19T09:00:00-05:00',
-      endsAt: '2026-12-20T00:40:00-05:00',
+      startsAt: '2026-12-20T09:00:00-05:00',
+      endsAt: '2026-12-21T00:40:00-05:00',
       timeZone: 'America/Bogota',
     },
     address: 'Cl. 89a #21-31, Bogotá',

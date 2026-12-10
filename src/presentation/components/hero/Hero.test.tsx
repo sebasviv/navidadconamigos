@@ -96,7 +96,7 @@ describe('Hero', () => {
   })
 
   it('offers direct access to Live Now before the event without marking it live', () => {
-    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-18T20:00:00-05:00'))
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-19T20:00:00-05:00'))
     render(
       <Hero
         event={EVENT_CATALOG.variants['1']}
@@ -114,7 +114,7 @@ describe('Hero', () => {
   })
 
   it('marks the CTA live only while a set is active', () => {
-    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-19T14:40:00-05:00'))
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-20T14:40:00-05:00'))
     render(
       <Hero
         event={EVENT_CATALOG.variants['1']}
@@ -130,7 +130,7 @@ describe('Hero', () => {
   })
 
   it('changes the CTA to the finished lineup after the event', () => {
-    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-20T00:40:00-05:00'))
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-21T00:40:00-05:00'))
     render(
       <Hero
         event={EVENT_CATALOG.variants['1']}

@@ -13,7 +13,7 @@ describe('useLiveSchedule', () => {
   })
 
   it('updates from a fresh timestamp and changes set at the exact boundary', () => {
-    let now = Date.parse('2026-12-19T09:00:00-05:00')
+    let now = Date.parse('2026-12-20T09:00:00-05:00')
     const getNow = () => now
     const { result } = renderHook(() =>
       useLiveSchedule(
@@ -24,7 +24,7 @@ describe('useLiveSchedule', () => {
     )
 
     expect(result.current.currentSet?.artistName).toBe('IVAN')
-    now = Date.parse('2026-12-19T10:00:00-05:00')
+    now = Date.parse('2026-12-20T10:00:00-05:00')
     act(() => vi.advanceTimersByTime(1000))
 
     expect(result.current.currentSet?.artistName).toBe('DCI')
@@ -33,7 +33,7 @@ describe('useLiveSchedule', () => {
 
   it('recalculates immediately after visibility is restored', () => {
     let hidden = false
-    let now = Date.parse('2026-12-19T14:20:00-05:00')
+    let now = Date.parse('2026-12-20T14:20:00-05:00')
     const hiddenProperty = vi.spyOn(document, 'hidden', 'get')
     hiddenProperty.mockImplementation(() => hidden)
     const getNow = () => now
@@ -47,7 +47,7 @@ describe('useLiveSchedule', () => {
 
     hidden = true
     act(() => document.dispatchEvent(new Event('visibilitychange')))
-    now = Date.parse('2026-12-19T15:20:00-05:00')
+    now = Date.parse('2026-12-20T15:20:00-05:00')
     act(() => vi.advanceTimersByTime(10_000))
     expect(result.current.currentSet?.artistName).toBe('DANI BASS')
 
@@ -63,7 +63,7 @@ describe('useLiveSchedule', () => {
       useLiveSchedule(
         EVENT_CATALOG.shared.schedule,
         EVENT_CATALOG.shared.musicSchedule,
-        { getNow: () => Date.parse('2026-12-19T09:00:00-05:00') },
+        { getNow: () => Date.parse('2026-12-20T09:00:00-05:00') },
       ),
     )
 

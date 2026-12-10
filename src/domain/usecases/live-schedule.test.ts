@@ -58,13 +58,13 @@ describe('live schedule', () => {
 
   it('reports the complete schedule crossing midnight as one absolute interval', () => {
     expect(getScheduleBounds(schedule)).toEqual({
-      startsAt: at('2026-12-19T09:00:00-05:00'),
-      endsAt: at('2026-12-20T00:40:00-05:00'),
+      startsAt: at('2026-12-20T09:00:00-05:00'),
+      endsAt: at('2026-12-21T00:40:00-05:00'),
     })
   })
 
   it('resolves the event and schedule as not started before the official opening', () => {
-    const beforeOpening = at('2026-12-19T08:59:59-05:00')
+    const beforeOpening = at('2026-12-20T08:59:59-05:00')
 
     expect(getEventStatus(eventSchedule, beforeOpening)).toBe('not-started')
     expect(getScheduleStatus(schedule, beforeOpening)).toBe('not-started')
@@ -74,8 +74,8 @@ describe('live schedule', () => {
   })
 
   it('activates IVAN exactly at 09:00 and switches to DCI at 10:00', () => {
-    const opening = at('2026-12-19T09:00:00-05:00')
-    const firstTransition = at('2026-12-19T10:00:00-05:00')
+    const opening = at('2026-12-20T09:00:00-05:00')
+    const firstTransition = at('2026-12-20T10:00:00-05:00')
 
     expect(getEventStatus(eventSchedule, opening)).toBe('live')
     expect(getCurrentDjSet(schedule, opening)?.artistName).toBe('IVAN')
@@ -86,30 +86,30 @@ describe('live schedule', () => {
   })
 
   it('switches DANI BASS to OVI B2B LUQUE at the exact boundary', () => {
-    expect(getCurrentDjSet(schedule, at('2026-12-19T15:19:59-05:00'))?.artistName).toBe(
+    expect(getCurrentDjSet(schedule, at('2026-12-20T15:19:59-05:00'))?.artistName).toBe(
       'DANI BASS',
     )
-    expect(getCurrentDjSet(schedule, at('2026-12-19T15:20:00-05:00'))?.artistName).toBe(
+    expect(getCurrentDjSet(schedule, at('2026-12-20T15:20:00-05:00'))?.artistName).toBe(
       'OVI B2B LUQUE',
     )
   })
 
   it('keeps WAYNE active after midnight and resolves the final set at 00:40', () => {
-    expect(getCurrentDjSet(schedule, at('2026-12-19T23:00:00-05:00'))?.artistName).toBe(
+    expect(getCurrentDjSet(schedule, at('2026-12-20T23:00:00-05:00'))?.artistName).toBe(
       'WAYNE',
     )
-    expect(getCurrentDjSet(schedule, at('2026-12-20T00:20:00-05:00'))?.artistName).toBe(
+    expect(getCurrentDjSet(schedule, at('2026-12-21T00:20:00-05:00'))?.artistName).toBe(
       'WAYNE',
     )
-    expect(getNextDjSet(schedule, at('2026-12-20T00:20:00-05:00'))).toBeNull()
-    expect(getCurrentDjSet(schedule, at('2026-12-20T00:40:00-05:00'))).toBeNull()
-    expect(getScheduleStatus(schedule, at('2026-12-20T00:40:00-05:00'))).toBe(
+    expect(getNextDjSet(schedule, at('2026-12-21T00:20:00-05:00'))).toBeNull()
+    expect(getCurrentDjSet(schedule, at('2026-12-21T00:40:00-05:00'))).toBeNull()
+    expect(getScheduleStatus(schedule, at('2026-12-21T00:40:00-05:00'))).toBe(
       'finished',
     )
-    expect(getEventStatus(eventSchedule, at('2026-12-20T00:40:00-05:00'))).toBe(
+    expect(getEventStatus(eventSchedule, at('2026-12-21T00:40:00-05:00'))).toBe(
       'finished',
     )
-    expect(getEventStatus(eventSchedule, at('2026-12-20T02:00:00-05:00'))).toBe(
+    expect(getEventStatus(eventSchedule, at('2026-12-21T02:00:00-05:00'))).toBe(
       'finished',
     )
   })
@@ -117,25 +117,25 @@ describe('live schedule', () => {
   it('calculates elapsed, remaining, and clamped progress for a set', () => {
     const wayne = schedule.sets[schedule.sets.length - 1]
     if (!wayne) throw new Error('WAYNE set is required for this test.')
-    const midway = at('2026-12-19T23:50:00-05:00')
+    const midway = at('2026-12-20T23:50:00-05:00')
 
     expect(getElapsedSetTime(wayne, midway)).toBe(50 * 60_000)
     expect(getRemainingSetTime(wayne, midway)).toBe(50 * 60_000)
     expect(getDjSetProgress(wayne, midway)).toBe(50)
-    expect(getDjSetProgress(wayne, at('2026-12-19T22:00:00-05:00'))).toBe(0)
-    expect(getDjSetProgress(wayne, at('2026-12-20T01:00:00-05:00'))).toBe(100)
-    expect(getRemainingSetTime(wayne, at('2026-12-20T01:00:00-05:00'))).toBe(0)
+    expect(getDjSetProgress(wayne, at('2026-12-20T22:00:00-05:00'))).toBe(0)
+    expect(getDjSetProgress(wayne, at('2026-12-21T01:00:00-05:00'))).toBe(100)
+    expect(getRemainingSetTime(wayne, at('2026-12-21T01:00:00-05:00'))).toBe(0)
   })
 
   it('represents a gap without inventing an active artist', () => {
     const gapSchedule = {
       ...schedule,
       sets: [
-        set('first', '2026-12-19T09:00:00-05:00', '2026-12-19T10:00:00-05:00'),
-        set('second', '2026-12-19T11:00:00-05:00', '2026-12-19T12:00:00-05:00'),
+        set('first', '2026-12-20T09:00:00-05:00', '2026-12-20T10:00:00-05:00'),
+        set('second', '2026-12-20T11:00:00-05:00', '2026-12-20T12:00:00-05:00'),
       ],
     } satisfies MusicSchedule
-    const duringGap = at('2026-12-19T10:30:00-05:00')
+    const duringGap = at('2026-12-20T10:30:00-05:00')
 
     expect(getScheduleStatus(gapSchedule, duringGap)).toBe('on-break')
     expect(getCurrentDjSet(gapSchedule, duringGap)).toBeNull()
@@ -159,17 +159,17 @@ describe('live schedule', () => {
   it('rejects invalid timestamps, duplicate identifiers, and overlapping sets', () => {
     const invalidOffset = set(
       'invalid-offset',
-      '2026-12-19T09:00:00',
-      '2026-12-19T10:00:00-05:00',
+      '2026-12-20T09:00:00',
+      '2026-12-20T10:00:00-05:00',
     )
     const duplicated = set(
       'duplicate',
-      '2026-12-19T09:00:00-05:00',
-      '2026-12-19T10:00:00-05:00',
+      '2026-12-20T09:00:00-05:00',
+      '2026-12-20T10:00:00-05:00',
     )
     const overlapping = [
-      set('first', '2026-12-19T09:00:00-05:00', '2026-12-19T10:30:00-05:00'),
-      set('second', '2026-12-19T10:00:00-05:00', '2026-12-19T11:00:00-05:00'),
+      set('first', '2026-12-20T09:00:00-05:00', '2026-12-20T10:30:00-05:00'),
+      set('second', '2026-12-20T10:00:00-05:00', '2026-12-20T11:00:00-05:00'),
     ]
 
     expect(() =>

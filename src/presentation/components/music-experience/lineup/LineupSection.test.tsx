@@ -113,6 +113,6 @@ describe('LineupSection', () => {
       within(closingSet).getByText('Cierre especial · Fuegos pirotécnicos'),
     ).toBeInTheDocument()
     expect(within(closingSet).getByText('23:00 — 00:40')).toBeInTheDocument()
-    expect(within(closingSet).getByText('19 — 20 DIC')).toBeInTheDocument()
+    expect(within(closingSet).getByText('20 — 21 DIC')).toBeInTheDocument()
   })
 })

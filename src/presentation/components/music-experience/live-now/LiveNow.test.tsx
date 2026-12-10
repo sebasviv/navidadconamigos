@@ -21,7 +21,7 @@ describe('LiveNow', () => {
     render(
       <LiveNow
         eventSchedule={eventSchedule}
-        getNow={at('2026-12-18T20:00:00-05:00')}
+        getNow={at('2026-12-19T20:00:00-05:00')}
         schedule={schedule}
       />,
     )
@@ -39,7 +39,7 @@ describe('LiveNow', () => {
     render(
       <LiveNow
         eventSchedule={eventSchedule}
-        getNow={at('2026-12-19T15:00:00-05:00')}
+        getNow={at('2026-12-20T15:00:00-05:00')}
         schedule={schedule}
       />,
     )
@@ -63,7 +63,7 @@ describe('LiveNow', () => {
     render(
       <LiveNow
         eventSchedule={eventSchedule}
-        getNow={at('2026-12-20T00:20:00-05:00')}
+        getNow={at('2026-12-21T00:20:00-05:00')}
         schedule={schedule}
       />,
     )
@@ -85,8 +85,8 @@ describe('LiveNow', () => {
         schedule.sets[1]!,
         {
           ...schedule.sets[2]!,
-          startAt: '2026-12-19T12:00:00-05:00',
-          endAt: '2026-12-19T13:00:00-05:00',
+          startAt: '2026-12-20T12:00:00-05:00',
+          endAt: '2026-12-20T13:00:00-05:00',
         },
       ],
     } satisfies MusicSchedule
@@ -94,7 +94,7 @@ describe('LiveNow', () => {
     render(
       <LiveNow
         eventSchedule={eventSchedule}
-        getNow={at('2026-12-19T11:30:00-05:00')}
+        getNow={at('2026-12-20T11:30:00-05:00')}
         schedule={gapSchedule}
       />,
     )
@@ -112,7 +112,7 @@ describe('LiveNow', () => {
     render(
       <LiveNow
         eventSchedule={eventSchedule}
-        getNow={at('2026-12-20T00:40:00-05:00')}
+        getNow={at('2026-12-21T00:40:00-05:00')}
         schedule={schedule}
       />,
     )
@@ -129,7 +129,7 @@ describe('LiveNow', () => {
     render(
       <LiveNow
         eventSchedule={eventSchedule}
-        getNow={at('2026-12-19T19:30:00-05:00')}
+        getNow={at('2026-12-20T19:30:00-05:00')}
         schedule={schedule}
       />,
     )

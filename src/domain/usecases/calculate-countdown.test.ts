@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { calculateCountdown } from './calculate-countdown'
 
-const startsAt = '2026-12-19T10:00:00-05:00'
-const endsAt = '2026-12-20T02:00:00-05:00'
+const startsAt = '2026-12-20T10:00:00-05:00'
+const endsAt = '2026-12-21T02:00:00-05:00'
 const startTimestamp = Date.parse(startsAt)
 const endTimestamp = Date.parse(endsAt)
 

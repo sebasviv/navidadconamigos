@@ -73,7 +73,7 @@ Estos parámetros personalizan contenido, pero no autentican ni controlan el acc
 
 La programación oficial vive una sola vez en `src/data/music-schedule.ts` y se comparte entre el timetable, el cierre de WAYNE y Live Now. Cada presentación usa timestamps ISO 8601 completos con offset explícito; la zona de presentación es `America/Bogota`.
 
-- El evento y la programación musical comienzan el 19 de diciembre de 2026 a las 09:00 y terminan el 20 de diciembre a las 00:40.
+- El evento y la programación musical comienzan el 20 de diciembre de 2026 a las 09:00 y terminan el 21 de diciembre a las 00:40.
 - El line-up se deriva dinámicamente en 13 sets y 16 artistas, incluidos los tres B2B.
 - `src/domain/usecases/live-schedule.ts` contiene lógica pura para estado del evento, set actual/siguiente, progreso, tiempo restante, sets completados y próximos, e intervalos inválidos o superpuestos.
 - `useLiveSchedule` obtiene un timestamp nuevo cada segundo, recalcula al recuperar la visibilidad de la pestaña y limpia sus intervalos/listeners.

@@ -13,7 +13,7 @@ describe('buildGoogleCalendarUrl', () => {
     )
     expect(result.searchParams.get('action')).toBe('TEMPLATE')
     expect(result.searchParams.get('text')).toBe('NOVENA BAILABLE')
-    expect(result.searchParams.get('dates')).toBe('20261219T140000Z/20261220T054000Z')
+    expect(result.searchParams.get('dates')).toBe('20261220T140000Z/20261221T054000Z')
     expect(result.searchParams.get('ctz')).toBe('America/Bogota')
     expect(result.searchParams.get('location')).toBe('Cl. 89a #21-31, Bogotá')
     expect(result.searchParams.get('details')).toBe(

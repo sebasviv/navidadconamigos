@@ -20,7 +20,7 @@ Build a static, mobile-first React SPA for two private Christmas events sharing 
 
 ## Shared event details
 
-- Saturday, December 19, 2026 at 09:00 through Sunday, December 20, 2026 at 00:40.
+- Sunday, December 20, 2026 at 09:00 through Monday, December 21, 2026 at 00:40.
 - Time zone: `America/Bogota`.
 - Address: Cl. 89a #21-31, Bogotá.
 - Christmas theme, live DJs, Colombian barbecue, and the dress code “Tu mejor outfit navideño.”
