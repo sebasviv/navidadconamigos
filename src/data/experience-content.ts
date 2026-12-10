@@ -50,6 +50,10 @@ export const BRANDS: readonly Brand[] = [
     name: 'Gaviota',
     logo: invitationAssets.brands.gaviota,
   },
+  {
+    name: 'Aira',
+    logo: invitationAssets.brands.aira,
+  },
 ]
 
 export const ROOFTOP_PHOTOS = [

@@ -14,7 +14,9 @@ describe('ChristmasFood', () => {
     expect(
       screen.getByRole('heading', { name: 'TRAE UN PEDACITO DE NAVIDAD' }),
     ).toBeInTheDocument()
-    expect(screen.getByText(/buñuelos, natilla, vino o galletas/)).toBeInTheDocument()
+    expect(
+      screen.getByText(EVENT_CATALOG.variants['2'].additionalInstruction ?? ''),
+    ).toBeInTheDocument()
     expect(
       screen.getByRole('img', { name: 'Comida navideña para compartir.' }),
     ).toBeInTheDocument()

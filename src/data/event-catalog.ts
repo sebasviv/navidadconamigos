@@ -28,11 +28,15 @@ export const EVENT_CATALOG = {
     },
     musicGenres: [
       'Techno',
+      'Melodic',
+      'Melodic Techno',
+      'Progressive',
+      'Progressive house',
+      'Tech house',
       'House',
       'Reggaeton',
-      'Música latina',
+      'Latina',
       'Música navideña',
-      'Hard Techno',
     ],
     musicSchedule: MUSIC_SCHEDULE,
     hosts: ['Sebas Viveros', 'Anderson Mendez'],
@@ -62,7 +66,7 @@ export const EVENT_CATALOG = {
         'Una novena colombiana entre amigos que combina la tradición con la pista de baile, DJs en vivo y música para celebrar la Navidad.',
       whatsappUrl: 'https://chat.whatsapp.com/JQwh0dczIdDCSLwbmkZfzx',
       additionalInstruction:
-        'Trae algún alimento o bebida navideña para compartir, como buñuelos, natilla, vino o galletas navideñas.',
+        'Si te animas, trae algún antojito navideño o tu bebida favorita para compartir entre todos.',
     },
   },
 } as const satisfies EventCatalog

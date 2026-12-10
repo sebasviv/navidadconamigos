@@ -21,8 +21,17 @@ describe('EventPlan', () => {
     render(
       <EventPlan event={EVENT_CATALOG.variants['2']} shared={EVENT_CATALOG.shared} />,
     )
+
+    expect(
+      screen.getByRole('heading', { name: '¡Trae algo para compartir!' }),
+    ).toBeInTheDocument()
     expect(
       screen.getByText(EVENT_CATALOG.variants['2'].additionalInstruction),
     ).toBeInTheDocument()
+
+    for (const tag of ['Buñuelos', 'Natilla', 'Vino', 'Galletas']) {
+      expect(screen.getByText(tag).closest('button')).not.toBeInTheDocument()
+      expect(screen.getByText(tag).closest('a')).not.toBeInTheDocument()
+    }
   })
 })

@@ -53,6 +53,10 @@
   font-style: italic;
 }
 
+.visual {
+  min-width: 0;
+}
+
 .imageFrame {
   position: relative;
   overflow: hidden;
@@ -69,6 +73,48 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.price {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-editorial);
+}
+
+.priceCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.priceLabel {
+  color: var(--color-warm-ivory);
+  font-size: clamp(0.6875rem, 2vw, 0.75rem);
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.priceContext {
+  color: rgb(248 241 229 / 68%);
+  font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.priceAmount {
+  flex: 0 0 auto;
+  color: var(--color-champagne-gold);
+  font-size: clamp(1.75rem, 5vw, 2rem);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: no-preference) {

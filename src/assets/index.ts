@@ -11,6 +11,7 @@ import mamasGarden from './logo_mamas_garden.png'
 import aftermood from './logo_aftermood.png'
 import mokai from './logo_mokai.png'
 import gaviota from './logo_gaviota.png'
+import aira from './logo_aira.png'
 import novenaBailable from './novena_bailable.png'
 import rooftop1 from './rooftop_1.jpeg'
 import rooftop2 from './rooftop_2.jpeg'
@@ -37,6 +38,7 @@ export const invitationAssets = {
     aftermood,
     mokai,
     gaviota,
+    aira,
   },
   rooftop: { photos: [rooftop1, rooftop2, rooftop3, rooftop4], video: rooftopVideo },
   backgroundMusic,

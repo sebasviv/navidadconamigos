@@ -41,9 +41,9 @@ function DressCode({ dressCode }: DressCodeProps) {
       <FloatingParticles />
       <div className={styles.content}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>Vestuario</p>
+          
           <AnimatedHeading className={styles.title} id="dress-code-title">
-            Tu mejor look navideño
+            El Mood
           </AnimatedHeading>
           <p className={styles.dressCode}>{dressCode}</p>
           <WordReveal className={styles.note}>
