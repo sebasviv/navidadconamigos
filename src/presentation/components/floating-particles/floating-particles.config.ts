@@ -1,0 +1,17 @@
+export const FLOATING_PARTICLES_DEFAULTS = {
+  particleCount: 32,
+  colors: ['var(--color-champagne-gold)', 'var(--color-champagne-highlight)'],
+  minSize: 1,
+  maxSize: 4,
+  minDuration: 8,
+  maxDuration: 18,
+  minOpacity: 0.2,
+  maxOpacity: 0.65,
+  horizontalDrift: 35,
+  glowIntensity: 7,
+  direction: 'up',
+  entryDelay: 0.12,
+  entryDuration: 0.6,
+  mobileParticleCount: 20,
+  maxParticleCount: 40,
+} as const

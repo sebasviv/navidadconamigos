@@ -1,0 +1,81 @@
+.layer {
+  --particle-rise: -110vh;
+  --particle-fall: 110vh;
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  contain: paint;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  opacity: 0;
+  animation: particle-rise linear infinite paused;
+}
+
+.layer[data-direction='down'] .particle {
+  top: -0.5rem;
+  animation-name: particle-fall;
+}
+
+.layer[data-direction='up'] .particle {
+  bottom: -0.5rem;
+}
+
+.layer[data-active='true'] .particle {
+  animation-play-state: running;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 47.999rem) {
+  .particle:nth-child(n + 21) {
+    display: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle {
+    opacity: 0;
+    animation: none;
+  }
+}
+
+@keyframes particle-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+
+  15%,
+  75% {
+    opacity: var(--particle-max-opacity);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--particle-drift), var(--particle-rise), 0);
+  }
+}
+
+@keyframes particle-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+
+  15%,
+  75% {
+    opacity: var(--particle-max-opacity);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--particle-drift), var(--particle-fall), 0);
+  }
+}

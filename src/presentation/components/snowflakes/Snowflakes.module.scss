@@ -1,0 +1,41 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  aspect-ratio: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v14M1 8h14M3 3l10 10M13 3 3 13' fill='none' stroke='%23fff8e9' stroke-opacity='.12' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  animation: drift ease-in-out infinite alternate paused;
+}
+
+.snowflake:nth-child(n + 13) {
+  display: none;
+}
+
+.layer[data-active='true'] .snowflake {
+  animation-play-state: running;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(var(--drift-x), var(--drift-y)) rotate(25deg);
+  }
+}
+
+@media (min-width: 48rem) {
+  .snowflake:nth-child(n + 13) {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+  }
+}

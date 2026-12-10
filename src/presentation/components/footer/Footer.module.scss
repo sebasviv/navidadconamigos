@@ -1,0 +1,154 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  padding: 3rem max(1.25rem, env(safe-area-inset-right))
+    calc(7rem + env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+  background: linear-gradient(180deg, var(--color-midnight-pine), #103428);
+  color: var(--color-warm-ivory);
+}
+
+.content {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.event p {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.event .title {
+  color: var(--color-champagne-gold);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.creatorFooter {
+  position: relative;
+  z-index: 0;
+  padding-bottom: 0.25rem;
+  margin-top: 2rem;
+  isolation: isolate;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: -8rem;
+    left: 50%;
+    width: 100vw;
+    border-top: 1px solid rgb(232 198 122 / 35%);
+    background:
+      radial-gradient(circle at 50% 0, rgb(232 198 122 / 6%), transparent 42%),
+      linear-gradient(180deg, rgb(1 9 7 / 68%), rgb(0 7 5 / 96%));
+    box-shadow: inset 0 1rem 2.5rem rgb(0 0 0 / 24%);
+    content: '';
+    transform: translateX(-50%);
+  }
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 0;
+  margin: 0 auto;
+  border-bottom: 1px solid rgb(232 198 122 / 24%);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-champagne-gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.signatureTitle {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.description {
+  margin: 0.75rem 0 0;
+  line-height: 1.6;
+}
+
+.cta {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--color-champagne-gold);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ctaText {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--transition-standard);
+}
+
+.cta svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  transition: transform var(--transition-standard);
+}
+
+.cta:hover .ctaText,
+.cta:focus-visible .ctaText {
+  background-size: 100% 1px;
+}
+
+.cta:hover svg,
+.cta:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+
+.credits {
+  padding-top: 2rem;
+}
+
+.credits p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.credits .creditLabel {
+  color: rgb(248 241 229 / 70%);
+  font-size: 0.75rem;
+}
+
+.credits .creditName {
+  margin-top: 0.25rem;
+  color: var(--color-champagne-gold);
+}
+
+.creditName a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.credits .copyright {
+  margin-top: 1rem;
+  color: rgb(248 241 229 / 70%);
+  font-size: 0.75rem;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

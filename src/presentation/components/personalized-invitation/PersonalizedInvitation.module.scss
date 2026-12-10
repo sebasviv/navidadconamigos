@@ -1,0 +1,58 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(4rem, 10vw, 9rem) 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(22 74 53 / 38%), transparent 62%),
+    var(--color-midnight-pine);
+}
+
+.invitation {
+  position: relative;
+  z-index: var(--z-content);
+  width: min(100%, 58rem);
+  margin-inline: auto;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 5vw, 4rem);
+  border: 1px solid rgb(232 198 122 / 62%);
+  outline: 1px solid rgb(232 198 122 / 22%);
+  outline-offset: 0.45rem;
+  background: linear-gradient(135deg, rgb(22 74 53 / 28%), transparent 58%);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-champagne-gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.name {
+  margin: 1rem 0 0;
+  color: var(--color-warm-ivory);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 9vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.message {
+  margin: 1.25rem 0 0;
+  color: rgb(248 241 229 / 82%);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+  font-style: italic;
+}
+
+.accent {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--color-electric-lime);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}

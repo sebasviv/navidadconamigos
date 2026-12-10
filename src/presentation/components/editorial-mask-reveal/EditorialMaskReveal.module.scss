@@ -1,0 +1,19 @@
+.mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0.08em;
+  margin: -0.14em -0.08em;
+}
+
+.content {
+  display: block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto;
+  }
+}

@@ -1,0 +1,127 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3rem, 7vw, 6rem) max(1.25rem, env(safe-area-inset-right))
+    clamp(3rem, 7vw, 6rem) max(1.25rem, env(safe-area-inset-left));
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-midnight-pine),
+      transparent 30% 70%,
+      var(--color-midnight-pine)
+    ),
+    radial-gradient(ellipse at 20% 50%, #103428, var(--color-midnight-pine) 75%);
+}
+
+.content {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-champagne-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.title {
+  margin: 0.8rem 0 1rem;
+  color: var(--color-warm-ivory);
+  font-family: var(--font-editorial);
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 0 0 2.5rem;
+  color: rgb(248 241 229 / 80%);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.gridItem {
+  min-width: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 85px;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightBackground {
+  width: 85px;
+  padding: 0.45rem;
+  margin-inline: auto;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.actions {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.toggle {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(232 198 122 / 55%);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-champagne-gold);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.toggle:focus-visible,
+a.logo:focus-visible {
+  outline: 2px solid var(--color-champagne-gold);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    border-color: var(--color-champagne-gold);
+    background: rgb(232 198 122 / 8%);
+  }
+}
+
+@media (min-width: 768px) {
+  .logo {
+    height: 110px;
+  }
+
+  .lightBackground {
+    width: 110px;
+  }
+}
+
+.tagline {
+  margin: 1.5rem 0 0;
+  color: var(--color-champagne-gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+}

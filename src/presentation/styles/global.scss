@@ -1,0 +1,89 @@
+@use './tokens';
+
+:root {
+  --ink: currentColor;
+  --ink-2: #ff4fd8;
+  --ink-3: #4ff8ff;
+}
+
+@supports (background-clip: text) and
+  (background: linear-gradient(105deg, color-mix(in srgb, red 40%, transparent), red)) {
+  .fx-chrome {
+    background: linear-gradient(
+        105deg,
+        color-mix(in srgb, var(--ink) 40%, transparent) 0 38%,
+        var(--ink) 47%,
+        #fff 50%,
+        var(--ink) 53%,
+        color-mix(in srgb, var(--ink) 40%, transparent) 62% 100%
+      )
+      0 0 / 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fx-chrome 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes fx-chrome {
+  0% {
+    background-position: 130% 0;
+  }
+
+  60%,
+  100% {
+    background-position: -130% 0;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+  scroll-behavior: smooth;
+  background: var(--color-midnight-pine);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--color-midnight-pine);
+  color: var(--color-warm-ivory);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--color-electric-lime);
+  outline-offset: 0.1875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-chrome {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

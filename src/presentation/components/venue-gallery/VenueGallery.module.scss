@@ -1,0 +1,107 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3rem, 7vw, 6rem) max(1.25rem, env(safe-area-inset-right))
+    clamp(3rem, 7vw, 6rem) max(1.25rem, env(safe-area-inset-left));
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-midnight-pine),
+      transparent 30% 70%,
+      var(--color-midnight-pine)
+    ),
+    radial-gradient(ellipse at 25% 50%, #164a35, #0d2b20 75%);
+}
+
+.content {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-champagne-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.title {
+  max-width: 16ch;
+  margin: 0.8rem 0 0;
+  color: var(--color-warm-ivory);
+  font-family: var(--font-editorial);
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.intro {
+  margin: 1.25rem 0 2rem;
+  color: var(--color-warm-ivory);
+  line-height: 1.5;
+}
+
+.viewer {
+  width: 100%;
+  height: clamp(16rem, 65vw, 38rem);
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+  background: var(--color-deep-black);
+}
+
+.viewer video,
+.viewer > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.thumbnail {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 0.2rem solid transparent;
+  border-radius: var(--radius-small);
+  background: transparent;
+  cursor: pointer;
+}
+
+.thumbnail[aria-pressed='true'] {
+  border-color: var(--color-champagne-gold);
+}
+
+.thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail span {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  left: 0.35rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-small);
+  background: rgb(0 0 0 / 75%);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .photos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

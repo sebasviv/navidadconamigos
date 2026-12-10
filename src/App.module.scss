@@ -1,0 +1,28 @@
+.appShell {
+  overflow-x: clip;
+  background: var(--color-midnight-pine);
+}
+
+.appShell section {
+  scroll-margin-top: 4rem;
+}
+
+.appShell > section ~ section,
+.appShell section section,
+.appShell + footer {
+  position: relative;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    right: max(1.25rem, env(safe-area-inset-right));
+    left: max(1.25rem, env(safe-area-inset-left));
+    z-index: 1;
+    height: 1px;
+    max-width: 76rem;
+    margin-inline: auto;
+    background: rgb(232 198 122 / 35%);
+    content: '';
+    pointer-events: none;
+  }
+}
