@@ -21,12 +21,32 @@ function VenueGallery() {
 
     function handlePreferenceChange(event: MediaQueryListEvent) {
       setReducedMotion(event.matches)
-      if (event.matches) videoRef.current?.pause()
     }
 
     preference.addEventListener('change', handlePreferenceChange)
     return () => preference.removeEventListener('change', handlePreferenceChange)
   }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return
+
+      if (entry.isIntersecting && !reducedMotion) {
+        void video.play().catch((error: unknown) => {
+          console.warn('No fue posible reproducir el video del rooftop.', error)
+        })
+        return
+      }
+
+      video.pause()
+    })
+
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [reducedMotion, selectedPhoto])
 
   return (
     <section
@@ -48,7 +68,6 @@ function VenueGallery() {
             <video
               ref={videoRef}
               aria-label="Video del rooftop"
-              autoPlay={!reducedMotion}
               controls
               muted
               playsInline

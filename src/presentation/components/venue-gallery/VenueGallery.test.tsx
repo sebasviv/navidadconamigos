@@ -8,12 +8,42 @@ afterEach(() => {
 })
 
 describe('VenueGallery', () => {
-  it('starts with muted autoplay and switches between every photo and the video', () => {
+  it('plays the muted video when it enters the viewport and switches gallery content', () => {
+    let handleIntersection: IntersectionObserverCallback | undefined
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          handleIntersection = callback
+        }
+
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    )
+
     render(<VenueGallery />)
 
-    const video = screen.getByLabelText('Video del rooftop')
-    expect(video).toHaveAttribute('autoplay')
+    const video = screen.getByLabelText('Video del rooftop') as HTMLVideoElement
+    const play = vi.spyOn(video, 'play').mockResolvedValue()
+    const pause = vi.spyOn(video, 'pause').mockImplementation(() => undefined)
+
+    expect(video).not.toHaveAttribute('autoplay')
     expect(video).toHaveProperty('muted', true)
+    expect(play).not.toHaveBeenCalled()
+
+    handleIntersection?.(
+      [{ isIntersecting: true } as IntersectionObserverEntry],
+      {} as IntersectionObserver,
+    )
+    expect(play).toHaveBeenCalledOnce()
+
+    handleIntersection?.(
+      [{ isIntersecting: false } as IntersectionObserverEntry],
+      {} as IntersectionObserver,
+    )
+    expect(pause).toHaveBeenCalledOnce()
 
     for (const photo of ROOFTOP_PHOTOS) {
       const button = screen.getByRole('button', { name: `Ver foto: ${photo.alt}` })
@@ -27,10 +57,23 @@ describe('VenueGallery', () => {
     }
 
     fireEvent.click(screen.getByRole('button', { name: 'Ver video del rooftop' }))
-    expect(screen.getByLabelText('Video del rooftop')).toHaveAttribute('autoplay')
+    expect(screen.getByLabelText('Video del rooftop')).not.toHaveAttribute('autoplay')
   })
 
-  it('does not autoplay when reduced motion is preferred', () => {
+  it('does not autoplay when reduced motion is preferred and the video is visible', () => {
+    let handleIntersection: IntersectionObserverCallback | undefined
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          handleIntersection = callback
+        }
+
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    )
     vi.stubGlobal(
       'matchMedia',
       vi.fn().mockReturnValue({
@@ -42,6 +85,16 @@ describe('VenueGallery', () => {
 
     render(<VenueGallery />)
 
-    expect(screen.getByLabelText('Video del rooftop')).not.toHaveAttribute('autoplay')
+    const video = screen.getByLabelText('Video del rooftop') as HTMLVideoElement
+    const play = vi.spyOn(video, 'play').mockResolvedValue()
+    const pause = vi.spyOn(video, 'pause').mockImplementation(() => undefined)
+
+    handleIntersection?.(
+      [{ isIntersecting: true } as IntersectionObserverEntry],
+      {} as IntersectionObserver,
+    )
+
+    expect(play).not.toHaveBeenCalled()
+    expect(pause).toHaveBeenCalledOnce()
   })
 })
