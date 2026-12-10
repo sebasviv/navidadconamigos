@@ -13,42 +13,76 @@ function getPlaybackErrorMessage(error: unknown): Exclude<PlaybackMessage, null>
 function AudioPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null)
   const playbackRequest = useRef(0)
-  const hasAttemptedPlayback = useRef(false)
+  const automaticPlaybackEnabled = useRef(true)
   const [message, setMessage] = useState<PlaybackMessage>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isStarting, setIsStarting] = useState(false)
 
-  const startPlayback = useCallback(() => {
+  const startPlayback = useCallback((reportError = true) => {
     const audio = audioRef.current
-    if (audio === null) return
+    if (audio === null) return Promise.resolve(false)
     const request = ++playbackRequest.current
 
     setIsStarting(true)
     setMessage(null)
-    void audio.play().catch((error: unknown) => {
-      if (request !== playbackRequest.current || !audio.paused) return
-      setIsStarting(false)
-      setMessage(getPlaybackErrorMessage(error))
-    })
+    return audio.play().then(
+      () => true,
+      (error: unknown) => {
+        if (request !== playbackRequest.current || !audio.paused) return false
+        setIsStarting(false)
+        if (reportError) setMessage(getPlaybackErrorMessage(error))
+        return false
+      },
+    )
   }, [])
 
   useEffect(() => {
     let previousScrollY = window.scrollY
+
+    function removeAutomaticPlaybackListeners() {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('wheel', handleInteraction)
+      window.removeEventListener('pointerdown', handleInteraction)
+      window.removeEventListener('keydown', handleInteraction)
+      window.removeEventListener('touchstart', handleInteraction)
+    }
+
+    function stopAutomaticPlayback() {
+      automaticPlaybackEnabled.current = false
+      removeAutomaticPlaybackListeners()
+    }
+
+    function handleInteraction(event: Event) {
+      if (!automaticPlaybackEnabled.current) return
+      const target = event.target
+      if (target instanceof Element && target.closest(`.${styles.player}`)) return
+
+      stopAutomaticPlayback()
+      void startPlayback()
+    }
 
     function handleScroll() {
       const currentScrollY = window.scrollY
       const isScrollingDown = currentScrollY > previousScrollY
       previousScrollY = currentScrollY
 
-      if (!isScrollingDown || hasAttemptedPlayback.current) return
-      hasAttemptedPlayback.current = true
-      window.removeEventListener('scroll', handleScroll)
-      startPlayback()
+      if (!isScrollingDown || !automaticPlaybackEnabled.current) return
+      stopAutomaticPlayback()
+      void startPlayback()
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('wheel', handleInteraction, { passive: true })
+    window.addEventListener('pointerdown', handleInteraction, { passive: true })
+    window.addEventListener('keydown', handleInteraction)
+    window.addEventListener('touchstart', handleInteraction, { passive: true })
+
+    void startPlayback(false).then((started) => {
+      if (started) stopAutomaticPlayback()
+    })
+
     return () => {
-      window.removeEventListener('scroll', handleScroll)
+      removeAutomaticPlaybackListeners()
       playbackRequest.current += 1
     }
   }, [startPlayback])
@@ -56,7 +90,7 @@ function AudioPlayer() {
   function togglePlayback() {
     const audio = audioRef.current
     if (audio === null) return
-    hasAttemptedPlayback.current = true
+    automaticPlaybackEnabled.current = false
 
     if (isStarting || !audio.paused) {
       playbackRequest.current += 1
@@ -74,6 +108,7 @@ function AudioPlayer() {
     <aside aria-label="Música de la invitación" className={styles.player}>
       <audio
         aria-label="Reproductor de música de la invitación"
+        autoPlay
         onEnded={() => setIsPlaying(false)}
         onError={() => {
           setIsStarting(false)
@@ -89,7 +124,7 @@ function AudioPlayer() {
           setIsPlaying(true)
           setMessage(null)
         }}
-        preload="none"
+        preload="auto"
         ref={audioRef}
         src={invitationAssets.backgroundMusic}
       >

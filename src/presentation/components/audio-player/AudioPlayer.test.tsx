@@ -5,44 +5,54 @@ import AudioPlayer from './AudioPlayer'
 describe('AudioPlayer', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  it('tries playback once on downward scroll, without restarting after a manual pause', () => {
+  it('tries playback on mount and on downward scroll, without restarting after a manual pause', async () => {
     vi.stubGlobal('scrollY', 100)
-    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockRejectedValueOnce(new DOMException('Playback blocked', 'NotAllowedError'))
+      .mockResolvedValue()
     render(<AudioPlayer />)
     const audio = screen.getByLabelText<HTMLAudioElement>(
       'Reproductor de música de la invitación',
     )
-    expect(audio).toHaveAttribute('preload', 'none')
-    expect(play).not.toHaveBeenCalled()
+    expect(audio).toHaveAttribute('autoplay')
+    expect(audio).toHaveAttribute('preload', 'auto')
+    expect(play).toHaveBeenCalledOnce()
+    await act(async () => {})
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     vi.stubGlobal('scrollY', 50)
     fireEvent.scroll(window)
-    expect(play).not.toHaveBeenCalled()
+    expect(play).toHaveBeenCalledOnce()
     vi.stubGlobal('scrollY', 60)
     fireEvent.scroll(window)
-    expect(play).toHaveBeenCalledOnce()
+    expect(play).toHaveBeenCalledTimes(2)
     fireEvent.play(audio)
     Object.defineProperty(audio, 'paused', { configurable: true, value: false })
     vi.spyOn(audio, 'pause').mockImplementation(() => fireEvent.pause(audio))
     fireEvent.click(screen.getByRole('button', { name: 'Pausar música' }))
     vi.stubGlobal('scrollY', 80)
     fireEvent.scroll(window)
-    expect(play).toHaveBeenCalledOnce()
+    expect(play).toHaveBeenCalledTimes(2)
     expect(
       screen.getByRole('button', { name: 'Reproducir música' }),
     ).toBeInTheDocument()
   })
 
-  it('allows the listener to play and pause before scrolling without restarting automatically', () => {
+  it('allows the listener to play and pause before scrolling without restarting automatically', async () => {
     vi.stubGlobal('scrollY', 0)
-    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockRejectedValueOnce(new DOMException('Playback blocked', 'NotAllowedError'))
+      .mockResolvedValue()
     render(<AudioPlayer />)
     const audio = screen.getByLabelText<HTMLAudioElement>(
       'Reproductor de música de la invitación',
     )
-    expect(audio).toHaveAttribute('preload', 'none')
-    expect(play).not.toHaveBeenCalled()
-    fireEvent.click(screen.getByRole('button', { name: 'Reproducir música' }))
+    expect(audio).toHaveAttribute('preload', 'auto')
     expect(play).toHaveBeenCalledOnce()
+    await act(async () => {})
+    fireEvent.click(screen.getByRole('button', { name: 'Reproducir música' }))
+    expect(play).toHaveBeenCalledTimes(2)
     fireEvent.play(audio)
     Object.defineProperty(audio, 'paused', { configurable: true, value: false })
     const pause = vi
@@ -52,7 +62,7 @@ describe('AudioPlayer', () => {
     expect(pause).toHaveBeenCalledOnce()
     vi.stubGlobal('scrollY', 50)
     fireEvent.scroll(window)
-    expect(play).toHaveBeenCalledOnce()
+    expect(play).toHaveBeenCalledTimes(2)
     expect(
       screen.getByRole('button', { name: 'Reproducir música' }),
     ).toBeInTheDocument()
@@ -63,8 +73,10 @@ describe('AudioPlayer', () => {
     const play = vi
       .spyOn(HTMLMediaElement.prototype, 'play')
       .mockRejectedValueOnce(new DOMException('Playback blocked', 'NotAllowedError'))
+      .mockRejectedValueOnce(new DOMException('Playback blocked', 'NotAllowedError'))
       .mockResolvedValue()
     render(<AudioPlayer />)
+    await act(async () => {})
     vi.stubGlobal('scrollY', 50)
     fireEvent.scroll(window)
     expect(await screen.findByRole('alert')).toHaveTextContent(
@@ -72,9 +84,9 @@ describe('AudioPlayer', () => {
     )
     vi.stubGlobal('scrollY', 100)
     fireEvent.scroll(window)
-    expect(play).toHaveBeenCalledOnce()
-    fireEvent.click(screen.getByRole('button', { name: 'Reproducir música' }))
     expect(play).toHaveBeenCalledTimes(2)
+    fireEvent.click(screen.getByRole('button', { name: 'Reproducir música' }))
+    expect(play).toHaveBeenCalledTimes(3)
   })
 
   it.each([
@@ -85,6 +97,7 @@ describe('AudioPlayer', () => {
       new DOMException('Playback failed', errorName),
     )
     render(<AudioPlayer />)
+    await act(async () => {})
     fireEvent.click(screen.getByRole('button', { name: 'Reproducir música' }))
     expect(await screen.findByRole('alert')).toHaveTextContent(message)
     expect(
@@ -102,7 +115,6 @@ describe('AudioPlayer', () => {
     )
     vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
     render(<AudioPlayer />)
-    fireEvent.click(screen.getByRole('button', { name: 'Reproducir música' }))
     fireEvent.click(screen.getByRole('button', { name: 'Pausar música' }))
     await act(async () => rejectPlay(new DOMException('Interrupted', 'AbortError')))
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
