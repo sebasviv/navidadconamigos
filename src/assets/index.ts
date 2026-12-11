@@ -12,6 +12,10 @@ import aftermood from './logo_aftermood.png'
 import mokai from './logo_mokai.png'
 import gaviota from './logo_gaviota.png'
 import aira from './logo_aira.png'
+import alvagara from './logo_alvagara.png'
+import hqd from './logo_hqd.png'
+import puntoLicores from './logo_punto_licores.png'
+import saveBand from './logo_save_band.png'
 import novenaBailable from './novena_bailable.png'
 import rooftop1 from './rooftop_1.jpeg'
 import rooftop2 from './rooftop_2.jpeg'
@@ -39,6 +43,10 @@ export const invitationAssets = {
     mokai,
     gaviota,
     aira,
+    alvagara,
+    hqd,
+    puntoLicores,
+    saveBand,
   },
   rooftop: { photos: [rooftop1, rooftop2, rooftop3, rooftop4], video: rooftopVideo },
   backgroundMusic,

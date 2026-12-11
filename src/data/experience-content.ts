@@ -54,6 +54,24 @@ export const BRANDS: readonly Brand[] = [
     name: 'Aira',
     logo: invitationAssets.brands.aira,
   },
+  {
+    name: 'Alvagara',
+    logo: invitationAssets.brands.alvagara,
+  },
+  {
+    name: 'HQD',
+    logo: invitationAssets.brands.hqd,
+    lightBackground: true,
+  },
+  {
+    name: 'Punto Licores',
+    logo: invitationAssets.brands.puntoLicores,
+  },
+  {
+    name: 'Save Band',
+    logo: invitationAssets.brands.saveBand,
+    lightBackground: true,
+  },
 ]
 
 export const ROOFTOP_PHOTOS = [

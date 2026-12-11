@@ -146,6 +146,11 @@ describe('App', () => {
       'Logotipo de Aftermood',
       'Logotipo de mokai',
       'Logotipo de Gaviota',
+      'Logotipo de Aira',
+      'Logotipo de Alvagara',
+      'Logotipo de HQD',
+      'Logotipo de Punto Licores',
+      'Logotipo de Save Band',
     ])
     for (const item of items) {
       expect(item.querySelector('img')).toHaveAttribute(

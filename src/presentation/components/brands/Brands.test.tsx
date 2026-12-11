@@ -4,6 +4,17 @@ import { BRANDS } from '../../../data/experience-content'
 import Brands from './Brands'
 
 describe('Brands', () => {
+  it('adds a light background only to brands with dark logos', () => {
+    render(<Brands />)
+
+    for (const brand of BRANDS) {
+      const image = screen.getByRole('img', { name: `Logotipo de ${brand.name}` })
+      expect(image.parentElement?.className.includes('lightBackground')).toBe(
+        Boolean(brand.lightBackground),
+      )
+    }
+  })
+
   it('shows all brands in a grid and returns to the marquee', () => {
     render(<Brands />)
 

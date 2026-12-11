@@ -43,7 +43,7 @@ function EventPlan({ event, shared }: EventPlanProps) {
             <span>horas de celebración</span>
           </li>
           <li>
-            <strong>Más de 5 DJs en vivo</strong>
+            <strong>Más de 10 DJs en vivo</strong>
             <span>De clubs reconocidos en la ciudad.</span>
           </li>
           <li>
