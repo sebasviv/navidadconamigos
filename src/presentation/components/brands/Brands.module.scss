@@ -44,7 +44,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   align-items: center;
   gap: 1.5rem;
   padding: 0;
@@ -60,20 +60,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 85px;
+  width: max-content;
+  padding: 0.45rem;
+  margin-inline: auto;
 }
 
 .logo img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  width: auto;
+  height: min(85px, (100vw - 3.5rem) * 0.35);
 }
 
 .lightBackground {
-  width: 85px;
-  padding: 0.45rem;
-  margin-inline: auto;
   border-radius: 0.75rem;
   background: #fff;
 }
@@ -108,12 +106,12 @@ a.logo:focus-visible {
 }
 
 @media (min-width: 768px) {
-  .logo {
-    height: 110px;
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
   }
 
-  .lightBackground {
-    width: 110px;
+  .logo img {
+    height: 110px;
   }
 }
 

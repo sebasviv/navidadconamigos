@@ -4,6 +4,22 @@ import { BRANDS } from '../../../data/experience-content'
 import Brands from './Brands'
 
 describe('Brands', () => {
+  it('applies the cropped logo framing in both brand views', () => {
+    render(<Brands />)
+
+    expect(screen.getByRole('img', { name: 'Logotipo de Aira' })).toHaveStyle({
+      aspectRatio: '2.6',
+      objectFit: 'cover',
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ver todas' }))
+
+    expect(screen.getByRole('img', { name: 'Logotipo de Aira' })).toHaveStyle({
+      aspectRatio: '2.6',
+      objectFit: 'cover',
+    })
+  })
+
   it('adds a light background only to brands with dark logos', () => {
     render(<Brands />)
 

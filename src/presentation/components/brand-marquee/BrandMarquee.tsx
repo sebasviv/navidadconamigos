@@ -182,6 +182,11 @@ function BrandMarquee({
                     decoding="async"
                     loading="lazy"
                     src={item.logo}
+                    style={
+                      item.logoCropAspectRatio
+                        ? { aspectRatio: item.logoCropAspectRatio, objectFit: 'cover' }
+                        : undefined
+                    }
                   />
                 )
                 const itemStyle = item.width

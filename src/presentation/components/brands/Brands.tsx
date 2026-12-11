@@ -31,6 +31,11 @@ function Brands() {
                   decoding="async"
                   loading="lazy"
                   src={brand.logo}
+                  style={
+                    brand.logoCropAspectRatio
+                      ? { aspectRatio: brand.logoCropAspectRatio, objectFit: 'cover' }
+                      : undefined
+                  }
                 />
               )
               const logoClassName = [

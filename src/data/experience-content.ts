@@ -5,6 +5,7 @@ export interface Brand {
   logo: string
   url?: string
   lightBackground?: boolean
+  logoCropAspectRatio?: number
   width?: { mobile: number; desktop: number }
 }
 
@@ -53,6 +54,7 @@ export const BRANDS: readonly Brand[] = [
   {
     name: 'Aira',
     logo: invitationAssets.brands.aira,
+    logoCropAspectRatio: 2.6,
   },
   {
     name: 'Alvagara',
