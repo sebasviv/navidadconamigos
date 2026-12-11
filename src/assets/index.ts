@@ -21,8 +21,6 @@ import rooftop1 from './rooftop_1.jpeg'
 import rooftop2 from './rooftop_2.jpeg'
 import rooftop3 from './rooftop_3.jpeg'
 import rooftop4 from './rooftop_4.jpeg'
-import rooftopVideo from './video_rooftop.mp4'
-import backgroundMusic from './musica.WAV?url'
 
 export const invitationAssets = {
   andersonPortrait,
@@ -48,6 +46,5 @@ export const invitationAssets = {
     puntoLicores,
     saveBand,
   },
-  rooftop: { photos: [rooftop1, rooftop2, rooftop3, rooftop4], video: rooftopVideo },
-  backgroundMusic,
+  rooftop: { photos: [rooftop1, rooftop2, rooftop3, rooftop4] },
 }

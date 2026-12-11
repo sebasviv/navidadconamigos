@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { invitationAssets } from '../../../assets'
+import { MEDIA_RESOURCES } from '../../../data/media-resources'
 import styles from './AudioPlayer.module.scss'
 
 type PlaybackMessage = 'blocked' | 'error' | null
@@ -124,9 +124,9 @@ function AudioPlayer() {
           setIsPlaying(true)
           setMessage(null)
         }}
-        preload="auto"
+        preload="metadata"
         ref={audioRef}
-        src={invitationAssets.backgroundMusic}
+        src={MEDIA_RESOURCES.backgroundMusic}
       >
         Tu navegador no permite reproducir este audio.
       </audio>

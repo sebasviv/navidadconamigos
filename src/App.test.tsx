@@ -126,8 +126,8 @@ describe('App', () => {
     expect(within(gallery).getAllByRole('button')).toHaveLength(5)
     const video = within(gallery).getByLabelText('Video del rooftop')
     expect(video).toHaveAttribute('controls')
-    expect(video).toHaveAttribute('preload', 'metadata')
-    expect(video).toHaveAttribute('src', expect.stringContaining('video_rooftop'))
+    expect(video).toHaveAttribute('preload', 'none')
+    expect(video).toHaveAttribute('src', expect.stringContaining('vercel-storage.com/video_rooftop_comprimido.mp4'))
     expect(video).toHaveAttribute('poster', expect.stringContaining('rooftop_1'))
     expect(
       screen.getByRole('button', { name: 'Reproducir música' }),

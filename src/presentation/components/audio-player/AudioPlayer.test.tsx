@@ -16,7 +16,7 @@ describe('AudioPlayer', () => {
       'Reproductor de música de la invitación',
     )
     expect(audio).toHaveAttribute('autoplay')
-    expect(audio).toHaveAttribute('preload', 'auto')
+    expect(audio).toHaveAttribute('preload', 'metadata')
     expect(play).toHaveBeenCalledOnce()
     await act(async () => {})
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
@@ -48,7 +48,7 @@ describe('AudioPlayer', () => {
     const audio = screen.getByLabelText<HTMLAudioElement>(
       'Reproductor de música de la invitación',
     )
-    expect(audio).toHaveAttribute('preload', 'auto')
+    expect(audio).toHaveAttribute('preload', 'metadata')
     expect(play).toHaveBeenCalledOnce()
     await act(async () => {})
     fireEvent.click(screen.getByRole('button', { name: 'Reproducir música' }))

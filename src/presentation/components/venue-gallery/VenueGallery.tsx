@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { invitationAssets } from '../../../assets'
+import { MEDIA_RESOURCES } from '../../../data/media-resources'
 import { ROOFTOP_PHOTOS } from '../../../data/experience-content'
 import AnimatedHeading from '../animated-heading/AnimatedHeading'
 import FloatingParticles from '../floating-particles/FloatingParticles'
@@ -70,10 +70,11 @@ function VenueGallery() {
               aria-label="Video del rooftop"
               controls
               muted
+              onError={() => console.warn('No fue posible cargar el video del rooftop.')}
               playsInline
               poster={ROOFTOP_PHOTOS[0].src}
-              preload="metadata"
-              src={invitationAssets.rooftop.video}
+              preload="none"
+              src={MEDIA_RESOURCES.rooftopVideo}
             >
               Tu navegador no permite reproducir este video.
             </video>
