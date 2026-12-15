@@ -9,6 +9,7 @@ import type {
 } from '../../../domain/entities/rsvp'
 import {
   buildRsvpRegistration,
+  cleanRsvpName,
   INVITATION_MISMATCH_MESSAGE,
   matchesInvitation,
   validateRsvpFields,
@@ -38,14 +39,20 @@ export type RsvpFormStatus =
   | 'network-error'
   | 'invalid-invitation'
 
-const EMPTY_VALUES: RsvpFieldValues = {
-  firstName: '',
-  lastName: '',
-  documentNumber: '',
+function initialValues(invitation: RsvpInvitation | null): RsvpFieldValues {
+  const [firstName = '', ...lastNameParts] = cleanRsvpName(
+    invitation?.invitedName ?? '',
+  ).split(' ')
+
+  return {
+    firstName,
+    lastName: lastNameParts.join(' '),
+    documentNumber: '',
+  }
 }
 
 export function useRsvpForm(invitation: RsvpInvitation | null) {
-  const [values, setValues] = useState<RsvpFieldValues>(EMPTY_VALUES)
+  const [values, setValues] = useState<RsvpFieldValues>(() => initialValues(invitation))
   const [accessPass, setAccessPass] = useState<DigitalAccessPass | null>(() =>
     invitation === null ? null : loadAccessPass(invitation),
   )

@@ -3,10 +3,7 @@ import { useMemo } from 'react'
 import { COMPANION_ACCESS_INFO } from '../../../data/access-pass-guide'
 import type { EventQueryValue } from '../../../domain/entities/event'
 import type { RsvpInvitation } from '../../../domain/entities/rsvp'
-import {
-  cleanRsvpName,
-  validateRsvpName,
-} from '../../../domain/usecases/rsvp-validation'
+import { validateRsvpName } from '../../../domain/usecases/rsvp-validation'
 import AnimatedHeading from '../animated-heading/AnimatedHeading'
 import DigitalAccessPass from '../access-pass/DigitalAccessPass'
 import styles from './RsvpForm.module.scss'
@@ -27,7 +24,7 @@ function resolveInvitation(
 
   return {
     eventId,
-    invitedName: cleanRsvpName(invitedName),
+    invitedName,
   }
 }
 
@@ -262,7 +259,7 @@ function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
                   visible: { opacity: 1, y: 0 },
                 }}
               >
-                Ingresa tu nombre tal como aparece en tu invitación y completa tu
+                Verifica tu nombre tal como aparece en tu invitación y completa tu
                 apellido y número de cédula.
               </motion.p>
               <motion.p
@@ -308,7 +305,7 @@ function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
               viewport={{ once: true, amount: 0.2 }}
               whileInView="visible"
             >
-              <motion.div
+                <motion.div
                 className={styles.companionHeading}
                 transition={{
                   duration: prefersReducedMotion ? 0 : 0.45,
@@ -367,6 +364,10 @@ function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
               </motion.p>
             </motion.aside>
 
+            <p className={styles.prefillNote}>
+              Hemos completado tu nombre con los datos de tu invitación. Verifica que
+              sean correctos y completa la información faltante.
+            </p>
             <motion.div
               className={styles.fields}
               initial="hidden"

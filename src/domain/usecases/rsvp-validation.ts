@@ -95,7 +95,7 @@ export function buildRsvpRegistration(
     lastName: cleanRsvpName(values.lastName),
     documentNumber: values.documentNumber.trim(),
     eventId: invitation.eventId === '1' ? 1 : 2,
-    invitedName: cleanRsvpName(invitation.invitedName),
+    invitedName: invitation.invitedName,
   }
 }
 

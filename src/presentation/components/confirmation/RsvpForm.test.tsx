@@ -1,11 +1,15 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { StrictMode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { parseInvitationQuery } from '../../../core/parse-invitation-query'
+import { EVENT_CATALOG } from '../../../data/event-catalog'
 import {
   registerRsvp,
   RsvpServiceError,
   verifyAccess,
 } from '../../../infrastructure/rsvp-service'
 import { saveAccessPass } from '../../../infrastructure/access-pass-storage'
+import Confirmation from './Confirmation'
 import RsvpForm from './RsvpForm'
 
 vi.mock('../../../infrastructure/rsvp-service', async (importOriginal) => ({
@@ -22,6 +26,7 @@ vi.mock('framer-motion', async (importOriginal) => ({
 vi.mock('qrcode.react', async () => {
   const { forwardRef } = await import('react')
   return {
+    QRCodeSVG: () => <svg aria-hidden="true" />,
     QRCodeCanvas: forwardRef<
       HTMLCanvasElement,
       { readonly value: string; readonly 'aria-label'?: string }
@@ -51,6 +56,13 @@ function fillForm(documentNumber = '12345678') {
   fireEvent.click(screen.getByRole('checkbox'))
 }
 
+function completePrefilledForm() {
+  fireEvent.change(screen.getByLabelText('Número de cédula'), {
+    target: { value: '12345678' },
+  })
+  fireEvent.click(screen.getByRole('checkbox'))
+}
+
 describe('RsvpForm', () => {
   beforeEach(() => {
     registerMock.mockReset()
@@ -62,14 +74,36 @@ describe('RsvpForm', () => {
     render(<RsvpForm eventId="1" invitedName="Anderson" />)
 
     expect(screen.getAllByRole('textbox')).toHaveLength(3)
+    expect(screen.getByLabelText('Nombre')).toHaveValue('Anderson')
+    expect(screen.getByPlaceholderText('Ingresa tu apellido')).toHaveValue('')
     expect(screen.queryByText('Contacta a los organizadores')).not.toBeInTheDocument()
   })
 
-  it('disables registration when para is missing', () => {
-    render(<RsvpForm eventId="1" invitedName={null} />)
+  it.each([null, '', '   '])('disables registration when para is %s', (name) => {
+    render(<RsvpForm eventId="1" invitedName={name} />)
 
     expect(screen.queryAllByRole('textbox')).toHaveLength(0)
     expect(screen.getByRole('status')).toHaveTextContent('Contacta a los organizadores')
+  })
+
+  it.each([
+    ['Sebastian', 'Sebastian', ''],
+    ['Sebastian Viveros', 'Sebastian', 'Viveros'],
+    ['Laura Garcia Lopez', 'Laura', 'Garcia Lopez'],
+    ['Juan Pablo Rodriguez', 'Juan', 'Pablo Rodriguez'],
+    ['Daniel De La Cruz', 'Daniel', 'De La Cruz'],
+    ['María García', 'María', 'García'],
+    ["María-José D'Ávila Peña", 'María-José', "D'Ávila Peña"],
+    ['  Laura   Garcia  Lopez  ', 'Laura', 'Garcia Lopez'],
+  ])('prefills the decoded invitation %s', (name, firstName, lastName) => {
+    const query = parseInvitationQuery(`?evento=2&para=${encodeURIComponent(name)}`)
+    render(<RsvpForm eventId="2" invitedName={query.primaryGuestName} />)
+
+    expect(screen.getByLabelText('Nombre')).toHaveValue(firstName)
+    expect(screen.getByLabelText('Apellido')).toHaveValue(lastName)
+    expect(screen.getByLabelText('Número de cédula')).toHaveValue('')
+    expect(screen.getByText(/Hemos completado tu nombre/)).toBeInTheDocument()
+    expect(registerMock).not.toHaveBeenCalled()
   })
 
   it('submits the full form when para contains only the first name', async () => {
@@ -109,10 +143,83 @@ describe('RsvpForm', () => {
 
     expect(screen.getAllByRole('textbox')).toHaveLength(3)
     expect(screen.getByRole('checkbox')).toBeInTheDocument()
-    expect(screen.getByPlaceholderText('Ingresa tu nombre')).toHaveValue('')
+    expect(screen.getByPlaceholderText('Ingresa tu nombre')).toHaveValue('Sebastián')
     expect(screen.getByLabelText('Número de cédula')).toHaveAttribute(
       'inputmode',
       'numeric',
+    )
+  })
+
+  it('keeps edits on rerender and resets for a different invitation or event', () => {
+    const renderConfirmation = (eventId: '1' | '2', name: string) => (
+      <StrictMode>
+        <Confirmation
+          event={EVENT_CATALOG.variants[eventId]}
+          invitedName={name}
+          shared={EVENT_CATALOG.shared}
+        />
+      </StrictMode>
+    )
+    const { rerender } = render(renderConfirmation('1', 'Juan Pablo Rodriguez'))
+    fireEvent.change(screen.getByLabelText('Nombre'), {
+      target: { value: 'Juan Pablo' },
+    })
+    fireEvent.change(screen.getByLabelText('Apellido'), {
+      target: { value: 'Rodriguez' },
+    })
+    fireEvent.change(screen.getByLabelText('Número de cédula'), {
+      target: { value: '12345678' },
+    })
+
+    rerender(renderConfirmation('1', 'Juan Pablo Rodriguez'))
+    expect(screen.getByLabelText('Nombre')).toHaveValue('Juan Pablo')
+    expect(screen.getByLabelText('Apellido')).toHaveValue('Rodriguez')
+    expect(screen.getByLabelText('Número de cédula')).toHaveValue('12345678')
+
+    rerender(renderConfirmation('1', 'María García'))
+    expect(screen.getByLabelText('Nombre')).toHaveValue('María')
+    expect(screen.getByLabelText('Apellido')).toHaveValue('García')
+    expect(screen.getByLabelText('Número de cédula')).toHaveValue('')
+
+    fireEvent.change(screen.getByLabelText('Nombre'), { target: { value: 'Editado' } })
+    rerender(renderConfirmation('2', 'María García'))
+    expect(screen.getByLabelText('Nombre')).toHaveValue('María')
+    expect(screen.getByLabelText('Número de cédula')).toHaveValue('')
+  })
+
+  it('requires a document and submits corrected names with the original para', async () => {
+    const originalName = '  Juan   Pablo Rodriguez  '
+    const query = parseInvitationQuery(`?evento=1&para=${encodeURIComponent(originalName)}`)
+    registerMock.mockResolvedValue({
+      success: true,
+      code: 'REGISTRATION_SUCCESS',
+      message: 'Registro exitoso',
+    })
+    render(<RsvpForm eventId="1" invitedName={query.primaryGuestName} />)
+    fireEvent.change(screen.getByLabelText('Nombre'), {
+      target: { value: 'Juan Pablo' },
+    })
+    fireEvent.change(screen.getByLabelText('Apellido'), {
+      target: { value: 'Rodriguez' },
+    })
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
+    expect(screen.getByText('El número de cédula es obligatorio.')).toBeInTheDocument()
+    expect(registerMock).not.toHaveBeenCalled()
+
+    fireEvent.change(screen.getByLabelText('Número de cédula'), {
+      target: { value: '12345678' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
+    await waitFor(() =>
+      expect(registerMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          firstName: 'Juan Pablo',
+          lastName: 'Rodriguez',
+          invitedName: originalName,
+          eventId: 1,
+        }),
+      ),
     )
   })
 
@@ -237,7 +344,7 @@ describe('RsvpForm', () => {
       message: 'Tu asistencia ha sido confirmada correctamente',
     })
     const { unmount } = renderValidInvitation()
-    fillForm()
+    completePrefilledForm()
 
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
 
@@ -265,6 +372,7 @@ describe('RsvpForm', () => {
     })
     renderValidInvitation()
 
+    expect(screen.queryByLabelText('Nombre')).not.toBeInTheDocument()
     expect(await screen.findByLabelText('Entrada digital')).toBeInTheDocument()
     expect(registerMock).toHaveBeenCalledTimes(1)
     expect(verifyMock).toHaveBeenCalledWith('9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b')
@@ -284,7 +392,7 @@ describe('RsvpForm', () => {
       message: 'Ya has registrado tus datos',
     })
     renderValidInvitation()
-    fillForm()
+    completePrefilledForm()
 
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
 
@@ -312,7 +420,7 @@ describe('RsvpForm', () => {
       message: 'Tu entrada ya fue utilizada',
     })
     renderValidInvitation()
-    fillForm()
+    completePrefilledForm()
 
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
 
@@ -401,7 +509,9 @@ describe('RsvpForm', () => {
       await screen.findByText(/La entrada guardada ya no es válida/),
     ).toBeInTheDocument()
     expect(window.localStorage.getItem(invitationPassKey)).toBeNull()
-    expect(screen.getAllByRole('textbox')).toHaveLength(3)
+    expect(screen.getByLabelText('Nombre')).toHaveValue('Sebastián')
+    expect(screen.getByLabelText('Apellido')).toHaveValue('Viveros')
+    expect(screen.getByLabelText('Número de cédula')).toHaveValue('')
   })
 
   it('keeps a stored pass during temporary verification errors', async () => {
