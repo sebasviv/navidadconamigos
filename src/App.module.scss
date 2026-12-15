@@ -3,6 +3,14 @@
   background: var(--color-midnight-pine);
 }
 
+.verificationLoading {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  background: var(--color-midnight-pine);
+  color: var(--color-warm-ivory);
+}
+
 .appShell section {
   scroll-margin-top: 4rem;
 }

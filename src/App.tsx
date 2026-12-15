@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { EVENT_CATALOG } from './data/event-catalog'
 import { parseInvitationQuery } from './core/parse-invitation-query'
 import { resolveInvitation } from './domain/usecases/resolve-invitation'
@@ -11,7 +12,22 @@ import Navigation from './presentation/components/navigation/Navigation'
 import PersonalizedInvitation from './presentation/components/personalized-invitation/PersonalizedInvitation'
 import styles from './App.module.scss'
 
+const GuestVerification = lazy(
+  () => import('./presentation/features/verification/GuestVerification'),
+)
+
 function App() {
+  const path = window.location.pathname.replace(/\/+$/u, '') || '/'
+  if (path === '/verification') {
+    return (
+      <Suspense
+        fallback={<main className={styles.verificationLoading}>Cargando...</main>}
+      >
+        <GuestVerification />
+      </Suspense>
+    )
+  }
+
   const query = parseInvitationQuery(window.location.search)
   const invitation = resolveInvitation(
     query.eventValue,

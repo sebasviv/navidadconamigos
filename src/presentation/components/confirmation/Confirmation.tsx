@@ -72,7 +72,11 @@ function Confirmation({ event, shared, invitedName }: ConfirmationProps) {
         </div>
         {event !== null && (
           <>
-            <RsvpForm eventId={event.queryValue} invitedName={invitedName} />
+            <RsvpForm
+              eventId={event.queryValue}
+              invitedName={invitedName}
+              key={`${event.queryValue}:${invitedName ?? ''}`}
+            />
             <div className={styles.actions}>
               <div className={styles.actionCopy}>
                 <AnimatedHeading level={3}>Únete al grupo</AnimatedHeading>

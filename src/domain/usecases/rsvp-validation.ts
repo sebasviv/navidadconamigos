@@ -90,6 +90,7 @@ export function buildRsvpRegistration(
   invitation: RsvpInvitation,
 ): RsvpRegistration {
   return {
+    action: 'register',
     firstName: cleanRsvpName(values.firstName),
     lastName: cleanRsvpName(values.lastName),
     documentNumber: values.documentNumber.trim(),

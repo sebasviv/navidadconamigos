@@ -1,11 +1,17 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { registerRsvp } from '../../../infrastructure/rsvp-service'
+import {
+  registerRsvp,
+  RsvpServiceError,
+  verifyAccess,
+} from '../../../infrastructure/rsvp-service'
+import { saveAccessPass } from '../../../infrastructure/access-pass-storage'
 import RsvpForm from './RsvpForm'
 
 vi.mock('../../../infrastructure/rsvp-service', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../infrastructure/rsvp-service')>()),
   registerRsvp: vi.fn(),
+  verifyAccess: vi.fn(),
 }))
 
 vi.mock('framer-motion', async (importOriginal) => ({
@@ -13,7 +19,20 @@ vi.mock('framer-motion', async (importOriginal) => ({
   useReducedMotion: () => true,
 }))
 
+vi.mock('qrcode.react', async () => {
+  const { forwardRef } = await import('react')
+  return {
+    QRCodeCanvas: forwardRef<
+      HTMLCanvasElement,
+      { readonly value: string; readonly 'aria-label'?: string }
+    >(({ value, 'aria-label': ariaLabel }, ref) => (
+      <canvas aria-label={ariaLabel} data-qr-value={value} ref={ref} />
+    )),
+  }
+})
+
 const registerMock = vi.mocked(registerRsvp)
+const verifyMock = vi.mocked(verifyAccess)
 
 function renderValidInvitation() {
   return render(<RsvpForm eventId="2" invitedName="Sebastián Viveros" />)
@@ -35,6 +54,8 @@ function fillForm(documentNumber = '12345678') {
 describe('RsvpForm', () => {
   beforeEach(() => {
     registerMock.mockReset()
+    verifyMock.mockReset()
+    window.localStorage.clear()
   })
 
   it('shows the form when para contains only a first name', () => {
@@ -200,6 +221,258 @@ describe('RsvpForm', () => {
       screen.getByText('No es necesario realizar el registro nuevamente.'),
     ).toBeInTheDocument()
     expect(screen.getByLabelText('Número de cédula')).toHaveValue('12345678')
+  })
+
+  it('replaces the form with a persisted QR pass after registration', async () => {
+    registerMock.mockResolvedValue({
+      success: true,
+      code: 'REGISTRATION_SUCCESS',
+      id: 28,
+      accessToken: '9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b',
+      firstName: 'Sebastian',
+      lastName: 'Viveros',
+      eventId: 2,
+      eventName: 'Novena Bailable',
+      message: 'Tu asistencia ha sido confirmada correctamente',
+    })
+    const { unmount } = renderValidInvitation()
+    fillForm()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
+
+    const pass = await screen.findByLabelText('Entrada digital')
+    expect(pass).toHaveTextContent('Sebastian Viveros')
+    expect(pass).toHaveTextContent('Registro #0028')
+    expect(screen.getByLabelText('Código QR de acceso')).toHaveAttribute(
+      'data-qr-value',
+      'ROOFTOP:9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b',
+    )
+    expect(pass).not.toHaveTextContent('12345678')
+
+    unmount()
+    verifyMock.mockResolvedValue({
+      success: true,
+      code: 'VALID_ACCESS',
+      guest: {
+        id: 28,
+        firstName: 'Sebastian',
+        lastName: 'Viveros',
+        eventId: 2,
+        eventName: 'Novena Bailable',
+        checkedIn: false,
+      },
+    })
+    renderValidInvitation()
+
+    expect(await screen.findByLabelText('Entrada digital')).toBeInTheDocument()
+    expect(registerMock).toHaveBeenCalledTimes(1)
+    expect(verifyMock).toHaveBeenCalledWith('9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b')
+  })
+
+  it('recovers an existing pass with the recovered copy', async () => {
+    registerMock.mockResolvedValue({
+      success: true,
+      code: 'REGISTRATION_ALREADY_EXISTS',
+      id: 28,
+      accessToken: '9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b',
+      firstName: 'Sebastian',
+      lastName: 'Viveros',
+      eventId: 2,
+      eventName: 'Novena Bailable',
+      checkedIn: false,
+      message: 'Ya has registrado tus datos',
+    })
+    renderValidInvitation()
+    fillForm()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
+
+    expect(
+      await screen.findByRole('article', { name: 'Entrada digital' }),
+    ).toHaveTextContent('Ya habías registrado tus datos')
+    expect(screen.getByLabelText('Código QR de acceso')).toHaveAttribute(
+      'data-qr-value',
+      'ROOFTOP:9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b',
+    )
+    expect(screen.getByText('¡Ya estás en la lista!')).toBeInTheDocument()
+  })
+
+  it('shows an already checked-in registration without a QR or download button', async () => {
+    registerMock.mockResolvedValue({
+      success: true,
+      code: 'GUEST_ALREADY_CHECKED_IN',
+      id: 28,
+      firstName: 'Sebastian',
+      lastName: 'Viveros',
+      eventId: 2,
+      eventName: 'Novena Bailable',
+      checkedIn: true,
+      checkedInAt: '2026-12-21T01:30:00.000Z',
+      message: 'Tu entrada ya fue utilizada',
+    })
+    renderValidInvitation()
+    fillForm()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
+
+    expect(
+      await screen.findByRole('heading', { name: '¡Ya estás dentro!' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Sebastian Viveros')).toBeInTheDocument()
+    expect(screen.getByText(/20 de diciembre de 2026/)).toBeInTheDocument()
+    expect(screen.queryByLabelText('Código QR de acceso')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Guardar mi entrada' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows registration mismatches as a generic form message', async () => {
+    registerMock.mockResolvedValue({
+      success: false,
+      code: 'REGISTRATION_MISMATCH',
+      message:
+        'No pudimos validar tus datos. Verifica la información ingresada o contacta con los organizadores.',
+    })
+    renderValidInvitation()
+    fillForm()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
+
+    expect(await screen.findByText(/No pudimos validar tus datos/)).toBeInTheDocument()
+    expect(screen.getByLabelText('Nombre')).toHaveValue('  SEBASTIAN ')
+  })
+
+  it('shows a checked-in state after reloading a stored pass', async () => {
+    saveAccessPass(
+      { eventId: '2', invitedName: 'Sebastián Viveros' },
+      {
+        id: 28,
+        firstName: 'Sebastian',
+        lastName: 'Viveros',
+        eventId: 2,
+        eventName: 'Novena Bailable',
+        accessToken: '9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b',
+      },
+    )
+    verifyMock.mockResolvedValue({
+      success: false,
+      code: 'ALREADY_CHECKED_IN',
+      message: 'Esta entrada ya fue utilizada',
+      guest: {
+        firstName: 'Sebastian',
+        lastName: 'Viveros',
+        eventName: 'Novena Bailable',
+        checkedIn: true,
+        checkedInAt: '2026-12-21T01:30:00.000Z',
+      },
+    })
+
+    renderValidInvitation()
+
+    expect(
+      await screen.findByRole('heading', { name: '¡Ya estás dentro!' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByLabelText('Código QR de acceso')).not.toBeInTheDocument()
+  })
+
+  it('removes an invalid stored pass and shows the form again', async () => {
+    const invitationPassKey = 'rooftop-access-pass:v1:2:sebastian%20viveros'
+    saveAccessPass(
+      { eventId: '2', invitedName: 'Sebastián Viveros' },
+      {
+        id: 28,
+        firstName: 'Sebastian',
+        lastName: 'Viveros',
+        eventId: 2,
+        eventName: 'Novena Bailable',
+        accessToken: '9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b',
+      },
+    )
+    verifyMock.mockResolvedValue({
+      success: false,
+      code: 'INVALID_ACCESS',
+      message: 'La entrada no es válida',
+    })
+
+    renderValidInvitation()
+
+    expect(
+      await screen.findByText(/La entrada guardada ya no es válida/),
+    ).toBeInTheDocument()
+    expect(window.localStorage.getItem(invitationPassKey)).toBeNull()
+    expect(screen.getAllByRole('textbox')).toHaveLength(3)
+  })
+
+  it('keeps a stored pass during temporary verification errors', async () => {
+    saveAccessPass(
+      { eventId: '2', invitedName: 'Sebastián Viveros' },
+      {
+        id: 28,
+        firstName: 'Sebastian',
+        lastName: 'Viveros',
+        eventId: 2,
+        eventName: 'Novena Bailable',
+        accessToken: '9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b',
+      },
+    )
+    verifyMock.mockRejectedValue(
+      new RsvpServiceError('network', 'No pudimos conectar con la verificación.'),
+    )
+
+    renderValidInvitation()
+
+    expect(
+      await screen.findByRole('heading', { name: 'No pudimos verificar tu entrada' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByLabelText('Código QR de acceso')).not.toBeInTheDocument()
+    expect(window.localStorage.length).toBe(1)
+    expect(screen.getByRole('button', { name: 'Reintentar' })).toBeInTheDocument()
+  })
+
+  it('does not invalidate a stored pass when verification is disabled', async () => {
+    saveAccessPass(
+      { eventId: '2', invitedName: 'Sebastián Viveros' },
+      {
+        id: 28,
+        firstName: 'Sebastian',
+        lastName: 'Viveros',
+        eventId: 2,
+        eventName: 'Novena Bailable',
+        accessToken: '9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b',
+      },
+    )
+    verifyMock.mockResolvedValue({
+      success: false,
+      code: 'VERIFICATION_DISABLED',
+      message: 'El sistema de verificación no está disponible',
+    })
+
+    renderValidInvitation()
+
+    expect(
+      await screen.findByRole('heading', { name: 'Servicio no disponible' }),
+    ).toBeInTheDocument()
+    expect(window.localStorage.length).toBe(1)
+    expect(screen.queryByLabelText('Código QR de acceso')).not.toBeInTheDocument()
+  })
+
+  it('does not restore another invitation pass', () => {
+    window.localStorage.setItem(
+      'rooftop-access-pass:v1:2:sebastian%20viveros',
+      JSON.stringify({
+        id: 28,
+        firstName: 'Sebastian',
+        lastName: 'Viveros',
+        eventId: 2,
+        eventName: 'Novena Bailable',
+        accessToken: '9c8a5e1b-18a4-4f0e-a6d4-7f58ca3d9f2b',
+      }),
+    )
+
+    render(<RsvpForm eventId="2" invitedName="Otra Persona" />)
+
+    expect(screen.getAllByRole('textbox')).toHaveLength(3)
+    expect(screen.queryByLabelText('Entrada digital')).not.toBeInTheDocument()
   })
 
   it('keeps the form values and allows retrying after a connection error', async () => {

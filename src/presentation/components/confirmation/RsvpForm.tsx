@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useMemo } from 'react'
 import type { EventQueryValue } from '../../../domain/entities/event'
 import type { RsvpInvitation } from '../../../domain/entities/rsvp'
 import {
@@ -6,6 +7,7 @@ import {
   validateRsvpName,
 } from '../../../domain/usecases/rsvp-validation'
 import AnimatedHeading from '../animated-heading/AnimatedHeading'
+import DigitalAccessPass from '../access-pass/DigitalAccessPass'
 import styles from './RsvpForm.module.scss'
 import { useRsvpForm } from './use-rsvp-form'
 
@@ -28,11 +30,26 @@ function resolveInvitation(
   }
 }
 
+function formatCheckInTime(value: string): string {
+  if (value === '') return ''
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+
+  return new Intl.DateTimeFormat('es-CO', {
+    dateStyle: 'long',
+    timeStyle: 'short',
+    timeZone: 'America/Bogota',
+  }).format(date)
+}
+
 function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
-  const invitation = resolveInvitation(eventId, invitedName)
+  const invitation = useMemo(
+    () => resolveInvitation(eventId, invitedName),
+    [eventId, invitedName],
+  )
   const form = useRsvpForm(invitation)
   const prefersReducedMotion = useReducedMotion()
-  const loading = form.status === 'loading'
+  const loading = form.status === 'loading' || form.status === 'verifying-pass'
   const fields = [
     {
       key: 'firstName' as const,
@@ -60,7 +77,17 @@ function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
     },
   ]
 
-  if (form.status === 'success') {
+  if (form.status === 'success' || form.status === 'recovered') {
+    if (form.accessPass !== null) {
+      return (
+        <DigitalAccessPass
+          accessPass={form.accessPass}
+          recovered={form.status === 'recovered'}
+          persistenceWarning={form.persistenceWarning}
+        />
+      )
+    }
+
     return (
       <motion.div
         aria-live="polite"
@@ -87,6 +114,84 @@ function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
         <p>Tu asistencia ha sido confirmada correctamente</p>
         <strong>Nos vemos en la pista de baile</strong>
       </motion.div>
+    )
+  }
+
+  if (form.status === 'checked-in' && form.checkedInRegistration !== null) {
+    const checkedInTime = formatCheckInTime(form.checkedInRegistration.checkedInAt)
+
+    return (
+      <motion.div
+        aria-live="polite"
+        animate={{ opacity: 1, y: 0 }}
+        className={styles.result}
+        data-event-id={form.checkedInRegistration.eventId}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+      >
+        <motion.svg
+          aria-hidden="true"
+          className={styles.successIcon}
+          animate={{ opacity: 1, scale: 1 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.5 }}
+          viewBox="0 0 64 64"
+        >
+          <circle cx="32" cy="32" r="29" />
+          <path d="m19 32 9 9 18-19" />
+        </motion.svg>
+        <p className={styles.eventStatus}>{form.checkedInRegistration.eventName}</p>
+        <AnimatedHeading level={3}>¡Ya estás dentro!</AnimatedHeading>
+        <p className={styles.guestName}>
+          {form.checkedInRegistration.firstName} {form.checkedInRegistration.lastName}
+        </p>
+        <p>Tu entrada ya fue utilizada y tu ingreso se encuentra registrado.</p>
+        {checkedInTime !== '' && (
+          <p className={styles.checkInTime}>Ingreso registrado: {checkedInTime}</p>
+        )}
+        <strong>¡Disfruta la fiesta!</strong>
+      </motion.div>
+    )
+  }
+
+  if (
+    form.status === 'verifying-pass' ||
+    form.status === 'verification-error' ||
+    form.status === 'verification-disabled'
+  ) {
+    const unavailable = form.status !== 'verifying-pass'
+    return (
+      <div aria-live="polite" className={styles.result}>
+        {form.status === 'verifying-pass' ? (
+          <>
+            <span aria-hidden="true" className={styles.spinner} />
+            <AnimatedHeading level={3}>Verificando tu entrada...</AnimatedHeading>
+            <p>Consultando el estado actualizado de tu asistencia.</p>
+          </>
+        ) : (
+          <>
+            <AnimatedHeading level={3}>
+              {form.status === 'verification-disabled'
+                ? 'Servicio no disponible'
+                : 'No pudimos verificar tu entrada'}
+            </AnimatedHeading>
+            <p>{form.message}</p>
+            {form.status === 'verification-error' && (
+              <p>
+                Conservamos tu entrada guardada, pero no la mostraremos hasta confirmar
+                su estado.
+              </p>
+            )}
+            {unavailable && (
+              <button
+                className={styles.submit}
+                onClick={form.retryAccessVerification}
+                type="button"
+              >
+                Reintentar
+              </button>
+            )}
+          </>
+        )}
+      </div>
     )
   }
 

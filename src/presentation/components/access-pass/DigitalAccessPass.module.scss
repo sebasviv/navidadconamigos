@@ -1,0 +1,227 @@
+.pass {
+  --pass-accent: var(--color-champagne-gold);
+  --pass-background: var(--color-midnight-pine);
+
+  position: relative;
+  width: min(100%, 42rem);
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  margin: 1.5rem auto 0;
+  overflow: hidden;
+  border: 1px solid rgb(232 198 122 / 55%);
+  border-radius: var(--radius-large);
+  background: var(--pass-background);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.pass[data-event-id='1'] {
+  --pass-accent: var(--color-electric-lime);
+  --pass-background: var(--color-deep-black);
+
+  border-color: rgb(199 239 89 / 55%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--pass-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.header::before,
+.header::after {
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.7rem;
+  margin-top: 1.4rem;
+  border: 1px solid color-mix(in srgb, var(--pass-accent) 55%, transparent);
+  border-radius: 999px;
+  color: var(--pass-accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.recoveryMessage {
+  margin-top: 1.25rem;
+}
+
+.recoveryMessage p {
+  margin: 0;
+  color: var(--color-warm-ivory);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 5vw, 2.15rem);
+  line-height: 1.1;
+}
+
+.recoveryMessage span {
+  display: block;
+  margin-top: 0.5rem;
+  color: rgb(248 241 229 / 75%);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.eventName {
+  margin: 1.25rem 0 0;
+  color: var(--color-warm-ivory);
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.guestLabel {
+  margin: 1.75rem 0 0;
+  color: rgb(248 241 229 / 65%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guestName {
+  margin: 0.35rem 0 0;
+  color: var(--color-warm-ivory);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.65rem, 6vw, 2.7rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  color: var(--pass-accent);
+}
+
+.divider::before,
+.divider::after {
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  content: '';
+  opacity: 0.5;
+}
+
+.divider span {
+  width: 0.35rem;
+  height: 0.35rem;
+  rotate: 45deg;
+  border: 1px solid currentColor;
+}
+
+.qrWrap {
+  display: inline-flex;
+  padding: 0.75rem;
+  border-radius: 0.25rem;
+  background: var(--color-white);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 8%);
+}
+
+.qrWrap canvas {
+  display: block;
+  width: min(14rem, 70vw);
+  height: auto;
+  background: var(--color-white);
+  image-rendering: pixelated;
+}
+
+.accessCopy {
+  margin: 1rem 0 0;
+  color: var(--color-warm-ivory);
+  font-weight: 700;
+}
+
+.consecutive {
+  margin: 0.4rem 0 0;
+  color: var(--pass-accent);
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+}
+
+.instructions {
+  margin: 1rem auto 0;
+  color: rgb(248 241 229 / 78%);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.download {
+  display: inline-flex;
+  width: 100%;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1rem;
+  margin-top: 1.25rem;
+  border: 1px solid var(--pass-accent);
+  border-radius: var(--radius-small);
+  background: var(--pass-accent);
+  color: var(--color-midnight-pine);
+  font: inherit;
+  font-weight: 800;
+}
+
+.download:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.download svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.warning,
+.downloadError {
+  margin: 0.8rem 0 0;
+  color: #ffb2bb;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 48rem) {
+  .pass {
+    padding: 2.75rem;
+  }
+
+  .download {
+    width: auto;
+    min-width: 15rem;
+  }
+}
