@@ -14,7 +14,12 @@ describe('EventPlan', () => {
     ).toHaveTextContent(EVENT_CATALOG.variants['1'].description)
     expect(screen.getByText('15,7')).toBeInTheDocument()
     expect(screen.getByText('horas de celebración')).toBeInTheDocument()
-    expect(screen.queryByText(/Trae algún alimento/)).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: '¡Trae algo para compartir!' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(EVENT_CATALOG.variants['1'].additionalInstruction),
+    ).toBeInTheDocument()
   })
 
   it('highlights the sharing instruction in the novena summary', () => {

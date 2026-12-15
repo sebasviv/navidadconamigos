@@ -53,6 +53,8 @@ export const EVENT_CATALOG = {
       description:
         'Una celebración de cumpleaños entre amigos, con DJs en vivo, asado colombiano y música para bailar hasta la madrugada.',
       whatsappUrl: 'https://chat.whatsapp.com/JJPJFCaVdsX8KVshZ5xj7J',
+      additionalInstruction:
+        'Si te animas, trae algún antojito navideño o tu bebida favorita para compartir entre todos.',
     },
     '2': {
       id: 'christmas-novena',

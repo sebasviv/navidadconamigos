@@ -337,9 +337,9 @@ describe('RSVP frontend and Apps Script contract', () => {
 
     expect(response).toEqual({
       success: false,
-      code: 'REGISTRATION_MISMATCH',
+      code: 'DUPLICATE_REGISTRATION',
       message:
-        'No pudimos validar tus datos. Verifica la información ingresada o contacta con los organizadores.',
+        'El número de cédula ya está registrado. Verifica tu nombre y apellido o contacta con los organizadores.',
     })
   })
 
@@ -442,9 +442,9 @@ describe('RSVP frontend and Apps Script contract', () => {
     }
 
     for (let attempt = 0; attempt < 8; attempt += 1) {
-      expect(harness.post(payload).code).toBe('REGISTRATION_MISMATCH')
+      expect(harness.post(payload).code).toBe('DUPLICATE_REGISTRATION')
     }
-    expect(harness.post(payload).code).toBe('REGISTRATION_MISMATCH')
+    expect(harness.post(payload).code).toBe('DUPLICATE_REGISTRATION')
   })
 
   it('blocks verification and check-in when the script property is disabled or absent', () => {

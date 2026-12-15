@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useMemo } from 'react'
+import { COMPANION_ACCESS_INFO } from '../../../data/access-pass-guide'
 import type { EventQueryValue } from '../../../domain/entities/event'
 import type { RsvpInvitation } from '../../../domain/entities/rsvp'
 import {
@@ -219,6 +220,153 @@ function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
             noValidate
             onSubmit={form.submit}
           >
+            <motion.aside
+              aria-labelledby="rsvp-before-title"
+              className={styles.beforeConfirming}
+              initial={prefersReducedMotion ? false : 'hidden'}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: {
+                    staggerChildren: prefersReducedMotion ? 0 : 0.08,
+                  },
+                },
+              }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileInView="visible"
+            >
+              <motion.div
+                className={styles.beforeHeading}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v6m0-10h.01" />
+                </svg>
+                <h4 id="rsvp-before-title">Antes de confirmar</h4>
+              </motion.div>
+              <motion.p
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+              >
+                Ingresa tu nombre tal como aparece en tu invitación y completa tu
+                apellido y número de cédula.
+              </motion.p>
+              <motion.p
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+              >
+                Si tu invitación contiene únicamente tu nombre, no te preocupes, podrás
+                completar tu apellido en el formulario.
+              </motion.p>
+              <motion.p
+                className={styles.beforeNote}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+              >
+                Recuerda que tu entrada es personal e intransferible.
+              </motion.p>
+            </motion.aside>
+
+            <motion.aside
+              aria-labelledby="rsvp-companion-title"
+              className={styles.companionAccess}
+              initial={prefersReducedMotion ? false : 'hidden'}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: {
+                    staggerChildren: prefersReducedMotion ? 0 : 0.08,
+                  },
+                },
+              }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileInView="visible"
+            >
+              <motion.div
+                className={styles.companionHeading}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="9" cy="8" r="3" />
+                  <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4.6V20" />
+                </svg>
+                <h4 id="rsvp-companion-title">{COMPANION_ACCESS_INFO.title}</h4>
+              </motion.div>
+              <motion.p
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+              >
+                {COMPANION_ACCESS_INFO.description}
+              </motion.p>
+              <motion.ol
+                className={styles.companionSteps}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+              >
+                {COMPANION_ACCESS_INFO.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </motion.ol>
+              <motion.p
+                className={styles.companionNote}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+              >
+                {COMPANION_ACCESS_INFO.note}
+              </motion.p>
+            </motion.aside>
+
             <motion.div
               className={styles.fields}
               initial="hidden"
@@ -226,7 +374,7 @@ function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
               variants={{
                 hidden: {},
                 visible: {
-                  transition: { staggerChildren: prefersReducedMotion ? 0 : 0.1 },
+                  transition: { staggerChildren: prefersReducedMotion ? 0 : 0.08 },
                 },
               }}
             >
@@ -245,7 +393,7 @@ function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
                         opacity: 1,
                         y: 0,
                         transition: {
-                          duration: prefersReducedMotion ? 0 : 0.5,
+                          duration: prefersReducedMotion ? 0 : 0.45,
                           ease: [0.22, 1, 0.36, 1],
                         },
                       },
@@ -325,7 +473,10 @@ function RsvpForm({ eventId, invitedName }: RsvpFormProps) {
               >
                 {form.status === 'duplicate' && <strong>{form.message}</strong>}
                 {form.status === 'duplicate' ? (
-                  <p>No es necesario realizar el registro nuevamente.</p>
+                  <p>
+                    Si los datos son tuyos, verifica que el nombre y apellido coincidan
+                    con el registro existente.
+                  </p>
                 ) : (
                   <p>{form.message}</p>
                 )}

@@ -1,8 +1,8 @@
 import { QRCodeCanvas } from 'qrcode.react'
-import { motion, useReducedMotion } from 'framer-motion'
 import { useRef, useState } from 'react'
 import type { DigitalAccessPass as DigitalAccessPassData } from '../../../domain/entities/rsvp'
 import { downloadAccessPassImage } from '../../../infrastructure/access-pass-download'
+import AccessPassGuide from './AccessPassGuide'
 import styles from './DigitalAccessPass.module.scss'
 
 interface DigitalAccessPassProps {
@@ -17,7 +17,6 @@ function DigitalAccessPass({
   persistenceWarning,
 }: DigitalAccessPassProps) {
   const qrRef = useRef<HTMLCanvasElement>(null)
-  const prefersReducedMotion = useReducedMotion()
   const [downloading, setDownloading] = useState(false)
   const [downloadError, setDownloadError] = useState('')
   const fullName = `${accessPass.firstName} ${accessPass.lastName}`
@@ -39,13 +38,10 @@ function DigitalAccessPass({
   }
 
   return (
-    <motion.article
-      animate={{ opacity: 1, y: 0 }}
+    <article
       aria-label="Entrada digital"
       className={styles.pass}
       data-event-id={accessPass.eventId}
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.4 }}
     >
       <div className={styles.header}>Christmas Rooftop Experience 2026</div>
       <div className={styles.status}>
@@ -115,7 +111,8 @@ function DigitalAccessPass({
           {downloadError}
         </p>
       )}
-    </motion.article>
+      <AccessPassGuide eventId={accessPass.eventId} />
+    </article>
   )
 }
 

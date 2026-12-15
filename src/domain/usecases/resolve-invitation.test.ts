@@ -24,9 +24,9 @@ describe('resolveInvitation', () => {
     )
   })
 
-  it('keeps the Christmas food instruction exclusive to Event 2', () => {
-    expect(EVENT_CATALOG.variants['1']).not.toHaveProperty('additionalInstruction')
-    expect(EVENT_CATALOG.variants['2'].additionalInstruction).toContain('buñuelos')
+  it('includes the Christmas food instruction in both events', () => {
+    expect(EVENT_CATALOG.variants['1'].additionalInstruction).toContain('antojito')
+    expect(EVENT_CATALOG.variants['2'].additionalInstruction).toContain('antojito')
   })
 
   it('uses para before nombre and normalizes whitespace', () => {

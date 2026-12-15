@@ -36,6 +36,109 @@
   margin-top: 1.5rem;
 }
 
+.beforeConfirming {
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgb(232 198 122 / 25%);
+  border-radius: var(--radius-medium);
+  background: rgb(232 198 122 / 6%);
+}
+
+.beforeHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-champagne-gold);
+}
+
+.beforeHeading svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.beforeHeading h4 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.beforeConfirming > p {
+  margin: 0.65rem 0 0;
+  color: rgb(248 241 229 / 82%);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.beforeConfirming .beforeNote {
+  color: rgb(248 241 229 / 62%);
+  font-size: 0.78rem;
+}
+
+.companionAccess {
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgb(232 198 122 / 25%);
+  border-radius: var(--radius-medium);
+  background: rgb(255 255 255 / 3%);
+}
+
+.companionHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-champagne-gold);
+}
+
+.companionHeading svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.companionHeading h4 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.companionAccess > p,
+.companionSteps {
+  color: rgb(248 241 229 / 80%);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.companionAccess > p {
+  margin: 0.65rem 0 0;
+}
+
+.companionSteps {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.2rem;
+  margin: 0.75rem 0 0;
+}
+
+.companionSteps li::marker {
+  color: var(--color-champagne-gold);
+  font-weight: 800;
+}
+
+.companionAccess .companionNote {
+  color: var(--color-champagne-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .fields {
   display: grid;
   gap: 1rem;

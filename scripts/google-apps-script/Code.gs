@@ -248,7 +248,8 @@ function isVerificationEnabled() {
 
 function registrationError(code) {
   const responses = {
-    DUPLICATE_REGISTRATION: 'Ya has registrado tus datos',
+    DUPLICATE_REGISTRATION:
+      'El número de cédula ya está registrado. Verifica tu nombre y apellido o contacta con los organizadores.',
     REGISTRATION_MISMATCH:
       'No pudimos validar tus datos. Verifica la información ingresada o contacta con los organizadores.',
     INVITATION_MISMATCH: 'Los datos ingresados no corresponden a la persona invitada',
@@ -305,7 +306,7 @@ function registerGuest(payload) {
 
     if (existingRegistration !== null) {
       if (recoveryAttemptsExceeded(registration.documentNumber)) {
-        return registrationError('REGISTRATION_MISMATCH')
+        return registrationError('DUPLICATE_REGISTRATION')
       }
 
       const existingRow = existingRegistration.row
@@ -313,7 +314,7 @@ function registerGuest(payload) {
         normalizeName(String(existingRow[1])) === normalizedFirstName &&
         normalizeName(String(existingRow[2])) === normalizedLastName
       if (!namesMatch) {
-        return registrationError('REGISTRATION_MISMATCH')
+        return registrationError('DUPLICATE_REGISTRATION')
       }
 
       const checkedIn = isCheckedInValue(existingRow[7])

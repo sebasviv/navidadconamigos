@@ -209,17 +209,18 @@ describe('RsvpForm', () => {
     registerMock.mockResolvedValue({
       success: false,
       code: 'DUPLICATE_REGISTRATION',
-      message: 'Ya has registrado tus datos',
+      message:
+        'El número de cédula ya está registrado. Verifica tu nombre y apellido o contacta con los organizadores.',
     })
     renderValidInvitation()
     fillForm()
 
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar mi asistencia' }))
 
-    expect(await screen.findByText('Ya has registrado tus datos')).toBeInTheDocument()
     expect(
-      screen.getByText('No es necesario realizar el registro nuevamente.'),
+      await screen.findByText(/El número de cédula ya está registrado/),
     ).toBeInTheDocument()
+    expect(screen.getByText(/Si los datos son tuyos/)).toBeInTheDocument()
     expect(screen.getByLabelText('Número de cédula')).toHaveValue('12345678')
   })
 
