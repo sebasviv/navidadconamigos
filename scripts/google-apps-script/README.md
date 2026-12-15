@@ -56,6 +56,23 @@ se define en `.env.local`; para producción se define en el sistema de variables
 de build de Firebase/CI. Vite expone esta variable en el cliente, por lo que
 no debe contener secretos.
 
+Los workflows de Firebase leen primero la variable de repositorio
+`VITE_RSVP_API_URL` y, como alternativa, un secreto de GitHub Actions con el
+mismo nombre. Si ninguno existe, el build falla explícitamente en lugar de
+publicar una aplicación que muestre:
+“El formulario de confirmación no está disponible”.
+
+Configúrala en **GitHub > Settings > Secrets and variables > Actions**:
+
+- preferentemente como **Repository variable** porque la URL del Apps Script
+  ya es pública al estar incluida en el bundle;
+- o como **Repository secret** si se prefiere mantenerla fuera del panel de
+  variables.
+
+Después de crear o cambiar el valor, vuelve a ejecutar el workflow de
+`main`; una GitHub Action ya concluida no reconstruye el bundle con variables
+agregadas posteriormente.
+
 ## Contrato HTTP
 
 El frontend continúa enviando un `POST` con
