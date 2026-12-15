@@ -35,7 +35,11 @@ function App() {
         {invitation.event !== null && (
           <EventPlan event={invitation.event} shared={EVENT_CATALOG.shared} />
         )}
-        <Confirmation event={invitation.event} shared={EVENT_CATALOG.shared} />
+        <Confirmation
+          event={invitation.event}
+          invitedName={query.primaryGuestName}
+          shared={EVENT_CATALOG.shared}
+        />
         {invitation.event !== null && <Brands />}
       </main>
       <Footer

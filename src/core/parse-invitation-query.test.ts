@@ -21,4 +21,12 @@ describe('parseInvitationQuery', () => {
   it('does not throw when percent-encoded input is malformed', () => {
     expect(() => parseInvitationQuery('?evento=1&para=%E0%A4%A')).not.toThrow()
   })
+
+  it('decodes a compound invitation name from para', () => {
+    expect(
+      parseInvitationQuery('?evento=2&para=Juan+Pablo+Garc%C3%ADa+M%C3%A9ndez'),
+    ).toMatchObject({
+      primaryGuestName: 'Juan Pablo García Méndez',
+    })
+  })
 })

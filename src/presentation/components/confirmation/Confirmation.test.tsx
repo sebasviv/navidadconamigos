@@ -10,7 +10,9 @@ vi.mock('framer-motion', async (importOriginal) => ({
 
 describe('Confirmation', () => {
   it('shows the access information immediately with reduced motion', () => {
-    render(<Confirmation event={null} shared={EVENT_CATALOG.shared} />)
+    render(
+      <Confirmation event={null} invitedName={null} shared={EVENT_CATALOG.shared} />,
+    )
 
     const section = screen.getByRole('region', { name: 'Celebremos juntos' })
     for (const card of within(section).getAllByRole('listitem')) {
@@ -23,7 +25,11 @@ describe('Confirmation', () => {
 
   it('shows decorative icons in the action links without the new-tab notice', () => {
     render(
-      <Confirmation event={EVENT_CATALOG.variants['1']} shared={EVENT_CATALOG.shared} />,
+      <Confirmation
+        event={EVENT_CATALOG.variants['1']}
+        invitedName="Anderson Mendez"
+        shared={EVENT_CATALOG.shared}
+      />,
     )
 
     for (const name of ['Abrir grupo de WhatsApp', 'Agregar a Google Calendar']) {

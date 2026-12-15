@@ -10,6 +10,26 @@ describe('App', () => {
     vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
   })
 
+  it('enables RSVP for the original invitation URL using para alone', () => {
+    window.history.replaceState({}, '', '/?evento=2&para=Sebastian')
+    render(<App />)
+
+    const confirmation = screen.getByRole('region', { name: 'Celebremos juntos' })
+    expect(within(confirmation).getByLabelText('Nombre')).toBeInTheDocument()
+    expect(within(confirmation).getByLabelText('Apellido')).toBeRequired()
+  })
+
+  it('does not use nombre or apellido as RSVP invitation identity', () => {
+    window.history.replaceState({}, '', '/?evento=2&nombre=Laura&apellido=García')
+    render(<App />)
+
+    const confirmation = screen.getByRole('region', { name: 'Celebremos juntos' })
+    expect(within(confirmation).queryByLabelText('Nombre')).not.toBeInTheDocument()
+    expect(within(confirmation).getByRole('status')).toHaveTextContent(
+      'Contacta a los organizadores',
+    )
+  })
+
   it('renders the generic invitation when no event is selected', () => {
     render(<App />)
 
@@ -78,9 +98,7 @@ describe('App', () => {
 
     render(<App />)
 
-    expect(
-      screen.getByRole('heading', { name: 'NOVENA BAILABLE' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'NOVENA BAILABLE' })).toBeInTheDocument()
     expect(screen.getByText('CHRISTMAS EDITION 2026')).toBeInTheDocument()
     expect(screen.getByText('Para Laura')).toBeInTheDocument()
     expect(
@@ -127,7 +145,10 @@ describe('App', () => {
     const video = within(gallery).getByLabelText('Video del rooftop')
     expect(video).toHaveAttribute('controls')
     expect(video).toHaveAttribute('preload', 'none')
-    expect(video).toHaveAttribute('src', expect.stringContaining('vercel-storage.com/video_rooftop_comprimido.mp4'))
+    expect(video).toHaveAttribute(
+      'src',
+      expect.stringContaining('vercel-storage.com/video_rooftop_comprimido.mp4'),
+    )
     expect(video).toHaveAttribute('poster', expect.stringContaining('rooftop_1'))
     expect(
       screen.getByRole('button', { name: 'Reproducir música' }),
@@ -256,7 +277,13 @@ describe('App', () => {
       },
     }
 
-    render(<Confirmation event={null} shared={shared} />)
+    render(
+      <Confirmation
+        event={null}
+        invitedName={null}
+        shared={shared}
+      />,
+    )
 
     expect(screen.getByText('$35.000')).toBeInTheDocument()
     expect(screen.queryByText('$20.000')).not.toBeInTheDocument()
